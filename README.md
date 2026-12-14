@@ -115,14 +115,14 @@ Live interactive results: **[Run `20261214-184942-quick` Dossier](https://recipe
 - **Agentic Hermes (`12K -> 22K`):** **PASS** (4/4 modules, 0 repeats, turn 1 **2,913.4 tok/s**, 88.8% warm cache, 10.7s)
 - **Serving & Stability:** `ttft-hello` PASS (cold `263 ms`, warm `4-6 ms`), `chain` PASS 4/4, `story` PASS (`75.0 / 78.9 tok/s`), `sampling` PASS 9/9, `tools` PASS 1/1 (`structured` not yet wired in `dsv41_metal`), `urls` PASS.
 
-### 3D Voxel Diorama & Z-Fighting Benchmarks (`voxel` + `voxel-coral`)
+### 3D Voxel Diorama & Z-Fighting Benchmarks (`voxel` + `voxel-coral`, 262K thinking budget)
 
-| Scene | Mode | Themes | Dup Voxels | Coplanar Pairs | Max Z-Fight (px) | Orbit Delta | Decode tok/s | Live Links |
+| Scene | Mode | Themes | Dup Voxels | Coplanar Pairs | Max Z-Fight (px) | Orbit Delta | Tokens / Decode | Live Links |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| **Terraced Aqueduct & Botanical Glasshouse** | `direct` | **6/6** | 10 | 82 | **14 px** (<= 32 px) | 11.2 | **102.4** | [3D Scene](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/terraced-aqueduct-glasshouse.scene.html) \| [Turntable](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/terraced-aqueduct-glasshouse.turntable.png) |
-| **Terraced Aqueduct & Botanical Glasshouse** | `thinking` | - | cut @ 49K | cut @ 49K | cut @ 49K | - | 79.2 | `finish=length` at 49,152 tok |
-| **The Sunken Coral Metro Station** | `direct` | **6/6** | 538 | 3,228 | 5,652 px | 26.2 | **108.7** | [3D Scene](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/sunken-coral-metro.scene.html) \| [Turntable](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/sunken-coral-metro.turntable.png) |
-| **The Sunken Coral Metro Station** | `thinking` | 6/6 | cut @ 49K | cut @ 49K | cut @ 49K | - | 71.9 | `finish=length` at 49,152 tok |
+| **Terraced Aqueduct & Botanical Glasshouse** | `direct` | **6/6** | 1 | 1 | **0 px** | 31.0 | `14,121` @ **117.1 tok/s** | [3D Scene](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/terraced-aqueduct-glasshouse.direct.scene.html) \| [Turntable](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/terraced-aqueduct-glasshouse.direct.turntable.png) |
+| **Terraced Aqueduct & Botanical Glasshouse** | `thinking` | **6/6** | **0** | **0** | 48 px (3 patches) | 24.5 | `123,880` @ **77.4 tok/s** | [3D Scene](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/terraced-aqueduct-glasshouse.thinking.scene.html) \| [Turntable](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/terraced-aqueduct-glasshouse.thinking.turntable.png) |
+| **The Sunken Coral Metro Station** | `direct` | **6/6** | 1,024 | 1,024 | **18 px** (<= 32 px) | 43.8 | `10,904` @ **115.3 tok/s** | [3D Scene](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/sunken-coral-metro.direct.scene.html) \| [Turntable](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/sunken-coral-metro.direct.turntable.png) |
+| **The Sunken Coral Metro Station** | `thinking` | **6/6** | **0** | **0** | 32 px (3 patches) | 32.0 | `99,974` @ **82.1 tok/s** | [3D Scene](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/sunken-coral-metro.thinking.scene.html) \| [Turntable](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/sunken-coral-metro.thinking.turntable.png) |
 
 ## Repository Contents
 
