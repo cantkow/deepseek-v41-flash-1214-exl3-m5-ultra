@@ -1,0 +1,68 @@
+# DeepSeek-V4.1-Flash-1214 (EXL3 2.5 bpw mcg routed experts, 6.0 bpw dense, 8.0 bpw head, full Hessian)
+# with native vision, shared packed Engram tables, and hybrid native-FP8/FP4 DSpark drafts on one 256 GB
+# Apple M5 Ultra Mac Studio (TensorFold native Metal 4 NAX, shared 1M KV pool via TF_DSV41_POOL_TOKENS).
+# Recipe: https://github.com/BobClawblaw/deepseek-v41-flash-1214-exl3-m5-ultra
+name = "dsv41-1214-exl3-2p5bpw-mcg-m5"
+description = "DeepSeek-V4.1-Flash-1214 EXL3 2.5bpw mcg + 6bpw dense + 8bpw head + hybrid DSpark + vision (1M shared KV pool, Metal 4 NAX) on one 256 GB Apple M5 Ultra"
+url = "http://127.0.0.1:$port"
+model = "DeepSeek-V4.1-Flash-1214-EXL3-2.5bpw-mcg"
+model_name = "DeepSeek-V4.1-Flash-1214 (EXL3 2.5bpw mcg + 6bpw dense + DSpark)"
+hardware = "1x Apple M5 Ultra (256 GB unified), macOS"
+engine = "TensorFold native, Metal 4 NAX (dsv41_metal EXL3 NAX + hybrid DSpark)"
+recipe = "https://github.com/BobClawblaw/deepseek-v41-flash-1214-exl3-m5-ultra"
+cwd = "$harness_dir"
+context = 1048576
+
+[vars]
+harness_dir = "CHANGE-ME: recipe-harness checkout"
+engine_dir = "CHANGE-ME: TensorFold worktree holding tensorfold-dsv41"
+engine_sha = "748fc72a6e7039f7bf870a1cea614af1a4ae0c55"
+engine_repo = "https://github.com/BobClawblaw/TensorFold.git"
+server_log = "CHANGE-ME: server log file path"
+suite_dir = "CHANGE-ME: checkout holding quality/ and bench/ ruler"
+serve_script = "CHANGE-ME: path to serve_target.sh"
+port = "8888"
+
+[commands]
+up = "$serve_script up $port"
+down = "$serve_script down $port || true"
+status = "curl -sf $url/health"
+diagnose = "tail -20 $server_log"
+server_log = "grep 'done chatcmpl-' $server_log | tail -n 1"
+ruler = "cd $suite_dir && python3 bench/ruler.py --url $url --model $model --concurrency $concurrency --json $out $args"
+
+[session]
+up_retries = 1
+up_timeout = 300
+health_wait = 300
+leave_up = true
+
+[[identity]]
+name = "engine_commit"
+cmd = "git -C $engine_dir rev-parse --short HEAD"
+
+[[identity]]
+name = "binary_sha256"
+cmd = "shasum -a 256 $engine_dir/zig-out/bin/tensorfold-dsv41 | cut -c1-64"
+
+[[identity]]
+name = "served_model"
+cmd = "curl -s $url/v1/models"
+
+[[identity]]
+name = "chip"
+cmd = "sysctl -n machdep.cpu.brand_string hw.memsize iogpu.wired_limit_mb"
+
+[[memory]]
+name = "mac"
+cmd = "memory_pressure | tail -1; sysctl -n vm.swapusage"
+
+[features]
+drafts = true
+structured = false
+sampling = true
+vision_urls = true
+capacity = false
+max_concurrency = 8
+thinking = true
+prompt_cache = true

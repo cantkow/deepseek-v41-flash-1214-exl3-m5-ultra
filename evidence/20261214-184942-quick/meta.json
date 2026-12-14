@@ -1,0 +1,172 @@
+{
+ "target": "dsv41-1214-exl3-2p5bpw-mcg-m5",
+ "plan": "quick",
+ "url": "http://127.0.0.1:8888",
+ "model": "DeepSeek-V4.1-Flash-1214-EXL3-2.5bpw-mcg",
+ "started": "20261214-184942",
+ "started_utc": "2026-12-14T18:49:42Z",
+ "status": "done",
+ "checks": [
+  {
+   "name": "memory-idle",
+   "type": "memory",
+   "ok": null,
+   "summary": "mac: System-wide memory free percentage: 23%\ntotal = 6144.00M  us",
+   "seconds": 0.0
+  },
+  {
+   "name": "ttft-hello",
+   "type": "ttft",
+   "ok": true,
+   "summary": "cold-direct: 263ms (cached=0/15) [OK]; hello-direct: 5ms (cached=6/6) [OK]; warm-direct: 4ms (cached=6/6) [OK]; hello-thinking: 6ms (content 224ms) [OK]",
+   "seconds": 1.0
+  },
+  {
+   "name": "logic-off",
+   "type": "logic",
+   "ok": true,
+   "summary": "logic (thinking off): 10/10 right; 0 errors, 0 cut at 16384 tok",
+   "seconds": 32.7
+  },
+  {
+   "name": "logic-thinking",
+   "type": "logic",
+   "ok": true,
+   "summary": "logic (thinking on): 10/10 right; 0 errors, 0 cut at 50176 tok, 10/10 reasoned (avg 1026 chars), 0 leaks",
+   "seconds": 20.2
+  },
+  {
+   "name": "mmlu",
+   "type": "mmlu",
+   "ok": null,
+   "summary": "mmlu (thinking off): 49/57 (86.0%, 57 subj x 1); 0 errors, 0 cut, 51.9 tok/s (27s)",
+   "seconds": 26.7
+  },
+  {
+   "name": "gsm8k",
+   "type": "gsm8k",
+   "ok": null,
+   "summary": "gsm8k (thinking off): 50/50 (100.0%); 0 errors, 0 cut, 70.6 tok/s (32s)",
+   "seconds": 32.1
+  },
+  {
+   "name": "prefill",
+   "type": "prefill",
+   "ok": true,
+   "summary": "4119 tokens 2685.1 tok/s (1.534 s), 8213 tokens 3007.3 tok/s (2.731 s), 16409 tokens 3300.9 tok/s (4.971 s), 32790 tokens 3389.1 tok/s (9.675 s)",
+   "seconds": 19.2
+  },
+  {
+   "name": "agentic-hermes",
+   "type": "agentic",
+   "ok": true,
+   "summary": "right; 6 replies, 4/4 trail modules read, 0 repeat reads, longest identical run 1, peak prompt 22048 tokens; turn1 12181 tok @ 2913.4 tok/s (4.181s), warm cache 88.8% (avg ttft 1.08s), 10.7 s",
+   "seconds": 10.7
+  },
+  {
+   "name": "story",
+   "type": "story",
+   "ok": true,
+   "summary": "direct: 75.0 tok/s, 441w, ttft=0.01s [OK]; thinking: 78.9 tok/s, 483w, rt=261, ttft=3.38s [OK]",
+   "seconds": 19.0
+  },
+  {
+   "name": "asm",
+   "type": "asm",
+   "ok": false,
+   "summary": "2/4 ASM checks right (123.4 tok/s); failed: apple-silicon-asm(direct): missing macOS Apple Silicon syscall (x16 + svc #0x80) or Mach-O libc call (bl _printf/_puts/_write); apple-silicon-asm(thinking): missing macOS Apple Silicon syscall (x16 + svc #0x80) or Mach-O libc call (bl _printf/_puts/_write)",
+   "seconds": 21.3
+  },
+  {
+   "name": "chain",
+   "type": "chain",
+   "ok": true,
+   "summary": "4/4 chained turns; hello: ttft=5ms, cached=32/32 [OK]; gay-frogs-story: 521w @ 119.7 tok/s, ttft=42ms [OK]; linux-x86-asm: ttft=48ms, cached=798/799 [OK]; baker-fisherman-breakup: ttft=49ms, cached=966/967 [OK]",
+   "seconds": 46.9
+  },
+  {
+   "name": "ruler-fresh",
+   "type": "ruler",
+   "ok": null,
+   "summary": "c=1 93.3/172.8/117.5/139.8 ttft 0.00-0.00s; engine: c=1 3.98 tokens a round 75% accepted, 30.4 ms a round",
+   "seconds": 19.5
+  },
+  {
+   "name": "structured",
+   "skipped": true,
+   "why": "features.structured = false; the server refuses json_schema (400: {\"error\": {\"message\": \"structured output (response_format and the guided_* fields) is not supported by this engine yet\", \"type\": \"invalid_request_error\"}})"
+  },
+  {
+   "name": "tools",
+   "type": "tools",
+   "ok": true,
+   "summary": "1/1 tool cases right; not tested (features.structured = false): required, named, named/thinking, named/stream",
+   "seconds": 0.8
+  },
+  {
+   "name": "vision",
+   "type": "vision",
+   "ok": true,
+   "summary": "vision: 6/6 right; 0 errors, 0 cut, 140.4 tok/s",
+   "seconds": 1.4
+  },
+  {
+   "name": "speculative",
+   "type": "speculative",
+   "ok": false,
+   "summary": "drafted 120.2 vs plain 54.7 tok/s (2.20x); greedy parity 3/4 (diff: prose); engine 3.15 tok/rnd, 65% accept, 26.2 ms/rnd",
+   "seconds": 27.5
+  },
+  {
+   "name": "sampling",
+   "type": "sampling",
+   "ok": true,
+   "summary": "9/9 seeded replies equal on repeat and undrafted; 0 errors",
+   "seconds": 34.0
+  },
+  {
+   "name": "turns",
+   "type": "turns",
+   "ok": null,
+   "summary": "resumed == again: True; cold (padded) not compared: 4585 prompt tokens (cached 4585) against 4584; cached 4584 of 4584; ttft resumed 0.014s, cold 0.013s",
+   "seconds": 0.8
+  },
+  {
+   "name": "urls",
+   "type": "urls",
+   "ok": true,
+   "summary": "public 200; loopback 400; http 400",
+   "seconds": 0.4
+  },
+  {
+   "name": "ruler-after",
+   "type": "ruler",
+   "ok": null,
+   "summary": "c=1 93.5/172.6/117.5/140.0 ttft 0.00-0.00s; engine: c=1 3.98 tokens a round 75% accepted, 30.4 ms a round",
+   "seconds": 19.6
+  }
+ ],
+ "identity": {
+  "engine_commit": {
+   "value": "748fc72a6e",
+   "exit": 0
+  },
+  "binary_sha256": {
+   "value": "73e22840f62742704db19be29629193daaf3efa903a75c30546745c8fb06b4ea",
+   "exit": 0
+  },
+  "served_model": {
+   "value": "{\"object\": \"list\", \"data\": [{\"id\": \"DeepSeek-V4.1-Flash-1214-EXL3-2.5bpw-mcg\", \"object\": \"model\", \"created\": 1797274182, \"owned_by\": \"tensorfold\", \"capabilities\": {\"text_generation\": true, \"context_fitted\": false, \"call_gates\": false, \"loop_guard\": true, \"thinking_budget\": true, \"reasoning\": true, \"reasoning_optional\": false, \"answer_limit\": true, \"structures\": false, \"logprobs\": true, \"penalties\": false, \"repetition_penalty\": false, \"prompt_logprobs\": false, \"prompt_cache\": true, \"cache_salt\": false, \"confidential_keep\": false, \"warm_turns\": false, \"plain_only\": false, \"decides\": false, \"pictures\": false, \"video\": false, \"greedy_only\": false, \"slide_conversations\": false, \"folded_memory\": false, \"pocket_usage\": false, \"vision\": true, \"speech\": false, \"embeddings\": false, \"readouts\": false, \"rerank\": false, \"thinking_switch\": true, \"thinking_applicable\": true, \"limits\": {\"max_images_per_request\": 4, \"max_videos_per_request\": null, \"context_window\": 1048576, \"max_output_tokens\": 1048575, \"default_output_tokens\": 65536, \"tools\": true, \"tool_choice_required\": false}}, \"context_length\": 1048576, \"max_model_len\": 1048576, \"reasoning\": {\"default_enabled\": true, \"supported_efforts\": [\"max\", \"xhigh\", \"high\", \"medium\", \"low\", \"minimal\", \"none\"]}, \"input_types\": [\"text\", \"image\"]}]}",
+   "exit": 0
+  },
+  "chip": {
+   "value": "Apple M5 Ultra\n274877906944\n235520",
+   "exit": 0
+  },
+  "suite_commit": {
+   "value": "b3b0ef38b8bc",
+   "exit": 0
+  }
+ },
+ "finished": "20261214-185516"
+}

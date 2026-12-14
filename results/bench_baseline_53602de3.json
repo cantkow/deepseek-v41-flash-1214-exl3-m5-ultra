@@ -1,0 +1,92 @@
+{
+  "label": "baseline_53602de3_m5_256gb",
+  "model": "DeepSeek-V4.1-Flash-1214-EXL3-2.5bpw-mcg",
+  "single": {
+    "prose_off": {
+      "prompt_tokens": 30,
+      "completion_tokens": 512,
+      "ttft_s": 0.0927,
+      "wall_s": 5.6415,
+      "decode_tok_s": 92.09,
+      "e2e_tok_s": 90.76,
+      "prefill_tok_s": 323.8,
+      "content_preview": "# Apple Silicon Unified Memory Bandwidth and Mixture-of-Experts LLM Decode Latency\n\nLarge language models based on Mixture-of-Experts (MoE) architectures, such ",
+      "reasoning_len": 0
+    },
+    "code_off": {
+      "prompt_tokens": 46,
+      "completion_tokens": 512,
+      "ttft_s": 0.12,
+      "wall_s": 3.6064,
+      "decode_tok_s": 146.57,
+      "e2e_tok_s": 141.97,
+      "prefill_tok_s": 383.2,
+      "content_preview": "```python\n\"\"\"\nThread-safe LRU cache with TTL expiration.\n\nDesign:\n- Doubly linked list maintains LRU ordering (head = most recent, tail = least recent).\n- Dict ",
+      "reasoning_len": 0
+    },
+    "json_off": {
+      "prompt_tokens": 48,
+      "completion_tokens": 512,
+      "ttft_s": 0.1253,
+      "wall_s": 3.1209,
+      "decode_tok_s": 170.58,
+      "e2e_tok_s": 164.05,
+      "prefill_tok_s": 383.0,
+      "content_preview": "{\n  \"services\": [\n    {\n      \"id\": \"svc-auth\",\n      \"name\": \"auth-service\",\n      \"port\": 8081,\n      \"cpu_limit\": 0.5,\n      \"mem_mib\": 512,\n      \"endpoints",
+      "reasoning_len": 0
+    },
+    "code_on_sampled": {
+      "prompt_tokens": 55,
+      "completion_tokens": 512,
+      "ttft_s": 0.1761,
+      "wall_s": 4.4656,
+      "decode_tok_s": 119.13,
+      "e2e_tok_s": 114.65,
+      "prefill_tok_s": 312.3,
+      "content_preview": "",
+      "reasoning_len": 1750
+    }
+  },
+  "concurrent": {
+    "c4_code_off": {
+      "streams": 4,
+      "total_tokens": 1536,
+      "wall_s": 5.628,
+      "agg_tok_s": 272.93,
+      "per_stream_tok_s": 68.23,
+      "max_ttft_s": 0.5492
+    },
+    "c8_code_off": {
+      "streams": 8,
+      "total_tokens": 3072,
+      "wall_s": 11.107,
+      "agg_tok_s": 276.57,
+      "per_stream_tok_s": 34.57,
+      "max_ttft_s": 6.6674
+    }
+  },
+  "prefill": {
+    "cold_8192": {
+      "prompt_tokens": 13315,
+      "completion_tokens": 51,
+      "ttft_s": 5.1578,
+      "wall_s": 5.5234,
+      "decode_tok_s": 136.78,
+      "e2e_tok_s": 9.23,
+      "prefill_tok_s": 2581.5,
+      "content_preview": "The engine replicates write-ahead segments across NVMe namespaces using deterministic checksums, ring buffers, and lock-free epoch reclamation. Each shard track",
+      "reasoning_len": 0
+    },
+    "cold_32768": {
+      "prompt_tokens": 53095,
+      "completion_tokens": 49,
+      "ttft_s": 19.6351,
+      "wall_s": 19.9536,
+      "decode_tok_s": 150.67,
+      "e2e_tok_s": 2.46,
+      "prefill_tok_s": 2704.1,
+      "content_preview": "The engine replicates write-ahead segments across NVMe namespaces using deterministic checksums, ring buffers, and lock-free epoch reclamation. Each shard track",
+      "reasoning_len": 0
+    }
+  }
+}
