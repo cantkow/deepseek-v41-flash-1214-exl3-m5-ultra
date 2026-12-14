@@ -115,6 +115,15 @@ Live interactive results: **[Run `20261214-184942-quick` Dossier](https://recipe
 - **Agentic Hermes (`12K -> 22K`):** **PASS** (4/4 modules, 0 repeats, turn 1 **2,913.4 tok/s**, 88.8% warm cache, 10.7s)
 - **Serving & Stability:** `ttft-hello` PASS (cold `263 ms`, warm `4-6 ms`), `chain` PASS 4/4, `story` PASS (`75.0 / 78.9 tok/s`), `sampling` PASS 9/9, `tools` PASS 1/1 (`structured` not yet wired in `dsv41_metal`), `urls` PASS.
 
+### 3D Voxel Diorama & Z-Fighting Benchmarks (`voxel` + `voxel-coral`)
+
+| Scene | Mode | Themes | Dup Voxels | Coplanar Pairs | Max Z-Fight (px) | Orbit Delta | Decode tok/s | Live Links |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| **Terraced Aqueduct & Botanical Glasshouse** | `direct` | **6/6** | 10 | 82 | **14 px** (<= 32 px) | 11.2 | **102.4** | [3D Scene](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/terraced-aqueduct-glasshouse.scene.html) \| [Turntable](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/terraced-aqueduct-glasshouse.turntable.png) |
+| **Terraced Aqueduct & Botanical Glasshouse** | `thinking` | - | cut @ 49K | cut @ 49K | cut @ 49K | - | 79.2 | `finish=length` at 49,152 tok |
+| **The Sunken Coral Metro Station** | `direct` | **6/6** | 538 | 3,228 | 5,652 px | 26.2 | **108.7** | [3D Scene](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/sunken-coral-metro.scene.html) \| [Turntable](https://recipes.c21r.com/voxel/dsv41-1214-exl3-2p5bpw-mcg-m5/sunken-coral-metro.turntable.png) |
+| **The Sunken Coral Metro Station** | `thinking` | 6/6 | cut @ 49K | cut @ 49K | cut @ 49K | - | 71.9 | `finish=length` at 49,152 tok |
+
 ## Repository Contents
 
 - [`recipe.toml`](recipe.toml) - Pinned HF model revision, TensorFold branch/commit, and serving defaults
