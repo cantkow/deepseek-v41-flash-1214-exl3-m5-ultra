@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "summary": "direct: 71.3 tok/s, 487w, ttft=0.12s [OK]; thinking: 68.3 tok/s, 490w, rt=199, ttft=2.89s [OK]",
+ "prompt": "Write a vivid, self-contained 500-word short story about a lighthouse keeper who discovers an unexplained radio signal during a winter storm. Output only the story itself.",
+ "cases": [
+  {
+   "mode": "direct",
+   "thinking": false,
+   "ok": true,
+   "reasons": [],
+   "status": 200,
+   "finish": "stop",
+   "words": 487,
+   "completion_tokens": 665,
+   "reasoning_tokens": 0,
+   "reasoning_chars": 0,
+   "ttft_any_s": 0.119,
+   "ttft_content_s": 0.119,
+   "elapsed_s": 9.427,
+   "decode_tps": 71.3,
+   "wall_tps": 70.5,
+   "leak": false,
+   "loop": false,
+   "excerpt": "The storm hit on a Tuesday, and by midnight the lighthouse shuddered like a ship taking on water. Keeper Emile Hargrove had weathered forty winters on the promontory, and he knew the storms by their voices\u2014the flat hum of snow squalls, the shriek of nor'easters. This one howled like something with lungs.\n\nHe kept the lamp turning, checked the Fresnel lens, and settled into the radio room with his coffee. The coast guard band crackled with static and nothing else. Then, between frequencies, a signal surfaced: a slow, rhythmic pulse. Three short tones, one long, three short again. Not Morse. Not",
+   "error": null
+  },
+  {
+   "mode": "thinking",
+   "thinking": true,
+   "ok": true,
+   "reasons": [],
+   "status": 200,
+   "finish": "stop",
+   "words": 490,
+   "completion_tokens": 820,
+   "reasoning_tokens": 199,
+   "reasoning_chars": 913,
+   "ttft_any_s": 0.182,
+   "ttft_content_s": 2.887,
+   "elapsed_s": 12.167,
+   "decode_tps": 68.3,
+   "wall_tps": 67.4,
+   "leak": false,
+   "loop": false,
+   "excerpt": "The storm arrived at dusk, shouldering the sea against the lighthouse like a bull against a gate. Keeper Tomas Hale had lived alone on Brannock Rock for eleven winters, and he knew the sounds of bad weather: the whine in the gallery rail, the wet slap of waves against the oil house, the iron door breathing in its frame. He did not know the sound that came from the radio.\n\nIt was an old Marconi set, kept for coastguard bulletins and the dead air of emergency channels. Tomas had it tuned low while he boiled water for tea, the storm pressing its white face to the lantern-room glass. Then, beneath",
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+[
+ {
+  "id": "color-shape",
+  "category": "Color and shape recognition",
+  "images": [
+   "color-shape.png"
+  ],
+  "want": "red circle",
+  "got": "red circle",
+  "ok": true,
+  "status": 200,
+  "finish": "stop",
+  "s": 0.798,
+  "prompt_tokens": 222,
+  "tokens": 18,
+  "tps": 22.6,
+  "text": "The image shows a solid red circle centered on a white background.\n\nAnswer: red circle",
+  "error": null
+ },
+ {
+  "id": "ocr-code",
+  "category": "Verbatim alphanumeric OCR",
+  "images": [
+   "ocr-code.png"
+  ],
+  "want": "CODE-4829",
+  "got": "CODE-4829",
+  "ok": true,
+  "status": 200,
+  "finish": "stop",
+  "s": 0.746,
+  "prompt_tokens": 213,
+  "tokens": 19,
+  "tps": 25.5,
+  "text": "The alphanumeric code printed inside the blue border is:\n\nAnswer: CODE-4829",
+  "error": null
+ },
+ {
+  "id": "object-count",
+  "category": "Visual object counting",
+  "images": [
+   "object-count.png"
+  ],
+  "want": 5,
+  "got": 5,
+  "ok": true,
+  "status": 200,
+  "finish": "stop",
+  "s": 0.755,
+  "prompt_tokens": 216,
+  "tokens": 29,
+  "tps": 38.4,
+  "text": "There are 5 green squares in the image: 3 in the top row and 2 in the bottom row.\n\nAnswer: 5",
+  "error": null
+ },
+ {
+  "id": "spatial-layout",
+  "category": "Spatial localization (left vs right)",
+  "images": [
+   "spatial-layout.png"
+  ],
+  "want": "triangle",
+  "got": "triangle",
+  "ok": true,
+  "status": 200,
+  "finish": "stop",
+  "s": 0.733,
+  "prompt_tokens": 238,
+  "tokens": 19,
+  "tps": 25.9,
+  "text": "The shape on the left side of the vertical line is a blue triangle.\n\nAnswer: triangle",
+  "error": null
+ },
+ {
+  "id": "multi-image-compare",
+  "category": "Multi-image OCR + arithmetic",
+  "images": [
+   "multi-a.png",
+   "multi-b.png"
+  ],
+  "want": 164,
+  "got": 164,
+  "ok": true,
+  "status": 200,
+  "finish": "stop",
+  "s": 1.59,
+  "prompt_tokens": 405,
+  "tokens": 74,
+  "tps": 46.5,
+  "text": "To find the sum, let's read the numbers from each image:\n\n1. First image (red border): **ALPHA-73** \u2192 number is **73**\n2. Second image (blue border): **BETA-91** \u2192 number is **91**\n\nNow, compute the sum:\n73 + 91 = 164\n\nAnswer: 164",
+  "error": null
+ },
+ {
+  "id": "chart-bar-max",
+  "category": "Chart / bar height comparison",
+  "images": [
+   "chart-bar-max.png"
+  ],
+  "want": "B",
+  "got": "B",
+  "ok": true,
+  "status": 200,
+  "finish": "stop",
+  "s": 0.756,
+  "prompt_tokens": 231,
+  "tokens": 18,
+  "tps": 23.8,
+  "text": "Based on the chart, the green bar labeled B is the tallest.\n\nAnswer: B",
+  "error": null
+ }
+]
