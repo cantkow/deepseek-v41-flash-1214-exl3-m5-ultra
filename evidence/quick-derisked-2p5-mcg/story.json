@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "summary": "direct: 67.2 tok/s, 554w, ttft=0.11s [OK]; thinking: 119.6 tok/s, 502w, rt=2944, ttft=27.47s [OK]",
+ "prompt": "Write a vivid, self-contained 500-word short story about a lighthouse keeper who discovers an unexplained radio signal during a winter storm. Output only the story itself.",
+ "cases": [
+  {
+   "mode": "direct",
+   "thinking": false,
+   "ok": true,
+   "reasons": [],
+   "status": 200,
+   "finish": "stop",
+   "words": 554,
+   "completion_tokens": 671,
+   "reasoning_tokens": 0,
+   "reasoning_chars": 0,
+   "ttft_any_s": 0.113,
+   "ttft_content_s": 0.113,
+   "elapsed_s": 10.085,
+   "decode_tps": 67.2,
+   "wall_tps": 66.5,
+   "leak": false,
+   "loop": false,
+   "excerpt": "The storm hit the cape like a fist. By midnight, the wind had torn the antenna wire loose from the east gable, and Elias went out into it with a lantern and a coil of tarred rope, his beard freezing to his collar. When he came back in, soaked and shaking, the old Hallicrafters was hissing on the shelf above the stove\u2014not static, but a rhythm. Short pulses, then a gap, then pulses again. He knew Morse. He had learned it at seventeen and had not used it since. This was not Morse.\n\nHe sat with the lamps throwing yellow light across the chart table and wrote down the intervals. Long, short, short,",
+   "error": null
+  },
+  {
+   "mode": "thinking",
+   "thinking": true,
+   "ok": true,
+   "reasons": [],
+   "status": 200,
+   "finish": "stop",
+   "words": 502,
+   "completion_tokens": 3608,
+   "reasoning_tokens": 2944,
+   "reasoning_chars": 12042,
+   "ttft_any_s": 0.183,
+   "ttft_content_s": 27.472,
+   "elapsed_s": 30.336,
+   "decode_tps": 119.6,
+   "wall_tps": 118.9,
+   "leak": false,
+   "loop": false,
+   "excerpt": "The storm hit Grey Haven at dusk, driving snow sideways across the lighthouse glass. Inside, keeper Tomas Vane listened to the old marine radio hiss and crackle beneath the wind. He had weathered forty winters on the rock, and he knew every voice the mainland sent through the dark: coastguard reports, fishing boats, the occasional distress call. Tonight there should have been nothing. He had lit the lamp at four, logged the barometer, and settled with tea and a tin of sardines.\n\nAt 9:14, the static thinned. A signal rose out of it\u2014three low tones, a pause, three low tones again. Then a voice, ",
+   "error": null
+  }
+ ]
+}
