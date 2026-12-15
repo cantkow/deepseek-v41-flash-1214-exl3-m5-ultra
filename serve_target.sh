@@ -47,6 +47,9 @@ case "$ACTION" in
         --keep-warm 86400 \
         --vision \
         --vision-urls \
+        --vision-max-images "${VISION_MAX_IMAGES:-64}" \
+        --vision-image-tokens "${VISION_IMAGE_TOKENS:-32768}" \
+        --vision-image-cache-mib "${VISION_IMAGE_CACHE_MIB:-512}" \
         --dashboard \
         --no-update-check \
         > "$LOGFILE" 2>&1 < /dev/null &

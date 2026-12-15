@@ -15,7 +15,7 @@ context = 1048576
 [vars]
 harness_dir = "CHANGE-ME: this checkout"
 engine_dir = "CHANGE-ME: TensorFold worktree holding tensorfold-dsv41"
-engine_sha = "dcb25b2d670de7875cb2c1987a883114d548c826"
+engine_sha = "e76b7e0f99ec620b3d6ab409a98d731b1652fb01"
 engine_repo = "https://github.com/BobClawblaw/TensorFold.git"
 server_log = "CHANGE-ME: server log file path"
 suite_dir = "CHANGE-ME: checkout holding quality/ and bench/ ruler"
