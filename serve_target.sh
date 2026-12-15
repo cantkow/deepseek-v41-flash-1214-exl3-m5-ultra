@@ -17,7 +17,7 @@ mkdir -p "$STATE_DIR"
 PIDFILE="${PIDFILE:-$STATE_DIR/dsv41-1214-exl3-2p5bpw-mcg-server.pid}"
 LOGFILE="${LOGFILE:-$STATE_DIR/dsv41-1214-exl3-2p5bpw-mcg-server.log}"
 
-# Auto-detect pinned JPEG (libjpeg-turbo 3.1.4.1) and WebP (libwebp 1.6.0) decoders for --vision
+# Auto-detect pinned JPEG (libjpeg-turbo 3.1.4.1), WebP (libwebp 1.6.0), and PDFium (chromium/7725) for --vision
 TF_LIB_DIR="$(cd "$(dirname "$TF_BIN")/.." 2>/dev/null && pwd)/lib"
 if [ -z "${TENSORFOLD_LIBTURBOJPEG:-}" ]; then
   for p in "$TF_LIB_DIR/libturbojpeg.0.dylib" "$HOME/.local/lib/libturbojpeg.0.dylib"; do
@@ -28,6 +28,15 @@ if [ -z "${TENSORFOLD_LIBWEBP:-}" ]; then
   for p in "$TF_LIB_DIR/libwebpdecoder.3.dylib" "$HOME/.local/lib/libwebpdecoder.3.dylib"; do
     if [ -f "$p" ]; then export TENSORFOLD_LIBWEBP="$p"; break; fi
   done
+fi
+if [ -z "${TENSORFOLD_LIBPDFIUM:-}" ]; then
+  for p in "$TF_LIB_DIR/libpdfium.dylib" "$HOME/.local/lib/libpdfium.dylib"; do
+    if [ -f "$p" ]; then export TENSORFOLD_LIBPDFIUM="$p"; break; fi
+  done
+fi
+VISION_PDF_FLAG=()
+if [ -n "${TENSORFOLD_LIBPDFIUM:-}" ]; then
+  VISION_PDF_FLAG=(--vision-pdf)
 fi
 
 case "$ACTION" in
@@ -48,6 +57,7 @@ case "$ACTION" in
       TF_DSV41_CALIB="${TF_DSV41_CALIB:-measure}" \
       ${TENSORFOLD_LIBTURBOJPEG:+TENSORFOLD_LIBTURBOJPEG="$TENSORFOLD_LIBTURBOJPEG"} \
       ${TENSORFOLD_LIBWEBP:+TENSORFOLD_LIBWEBP="$TENSORFOLD_LIBWEBP"} \
+      ${TENSORFOLD_LIBPDFIUM:+TENSORFOLD_LIBPDFIUM="$TENSORFOLD_LIBPDFIUM"} \
       TENSORFOLD_NO_UPDATE_CHECK=1 \
       caffeinate -i -u "$TF_BIN" serve \
         "$MODEL" \
@@ -61,6 +71,7 @@ case "$ACTION" in
         --keep-warm 86400 \
         --vision \
         --vision-urls \
+        "${VISION_PDF_FLAG[@]}" \
         --vision-max-images "${VISION_MAX_IMAGES:-64}" \
         --vision-image-tokens "${VISION_IMAGE_TOKENS:-32768}" \
         --vision-image-cache-mib "${VISION_IMAGE_CACHE_MIB:-512}" \
