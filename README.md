@@ -2,7 +2,7 @@
 
 ![DeepSeek-V4.1-Flash-1214 EXL3 2.5bpw mcg on 256 GB Apple M5 Ultra](social-card.png)
 
-- **`2.0 bpw mcg` (192 GB / 256 GB M5 Ultra, Exact 65,536-State SRAM Viterbi `a72350817e`):** **[Live Telemetry Dossier (`20261215-183701-quick`)](https://recipes.c21r.com/target/dsv41-1214-exl3-2bpw-mcg-m5/20261215-183701-quick/)** | **[128K Prefill Gate (`20261215-182748-prefill`)](https://recipes.c21r.com/target/dsv41-1214-exl3-2bpw-mcg-m5/20261215-182748-prefill/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-2bpw-mcg-m5/)**
+- **`2.0 bpw mcg` (192 GB / 256 GB M5 Ultra, Exact 65,536-State SRAM Viterbi `a72350817e`):** **[Live Telemetry Dossier (`20261215-183701-quick`)](https://recipes.c21r.com/target/dsv41-1214-exl3-2bpw-mcg-m5/20261215-183701-quick/)** | **[128K Prefill Gate (`20261215-182748-prefill`)](https://recipes.c21r.com/target/dsv41-1214-exl3-2bpw-mcg-m5/20261215-182748-prefill/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-2bpw-mcg-m5/)** | **[Hugging Face Model Card](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw-dense6bpw-mcg)**
 - **`DERISKED 2.5 bpw mcg` (512 GB M5 Ultra, Wave 5+ `ec9cca41e`):** **[Live Telemetry Dossier (`20261215-155544-quick`)](https://recipes.c21r.com/target/dsv41-1214-derisked-exl3-2p5bpw-mcg-m5-ultra/20261215-155544-quick/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-derisked-exl3-2p5bpw-mcg-m5-ultra/)** | **[Hugging Face Model Card](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1214-DERISKED-EXL3-2.5bpw-dense6bpw-mcg)**
 - **`4.0 bpw mcg` (512 GB M5 Ultra Reference, Wave 5+ `156561bb4`):** **[Live Telemetry Dossier (`20261215-102129-quick`)](https://recipes.c21r.com/target/dsv41-1214-exl3-4bpw-mcg-m5-ultra/20261215-102129-quick/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-4bpw-mcg-m5-ultra/)** | **[Hugging Face Model Card](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-4.0bpw-dense6bpw-mcg)**
 - **`3.5 bpw mcg` (512 GB M5 Ultra High-Precision):** **[Live Telemetry Dossier (`20261215-060945-quick`)](https://recipes.c21r.com/target/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/20261215-060945-quick/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/)** | **[Hugging Face Model Card](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-3.5bpw-dense6bpw-mcg)**
@@ -321,9 +321,18 @@ Live interactive results: **[Run `20261215-155544-quick` Dossier](https://recipe
 
 ## `2.0 bpw mcg` 192 GB / 256 GB Tier (Exact 65,536-State SRAM Viterbi, `a72350817e`)
 
-Designed to fit comfortably on **192 GB** Apple Silicon Macs (and leave ~98 GiB free on 256 GB Macs), the **`2.0 bpw mcg`** tier (`144 GiB` on disk; **`135.7 GiB` weights** + `5.4 GiB` NAX + `8.7 GiB` shared `1M` KV + `8.1 GiB` DSpark = **`157.9 GiB` total wired**) uses TensorFold's new 1024-thread in-place 32 KiB TG-SRAM exact 65,536-state `K=2` Viterbi solver (`156561bb45`, `+0.326 dB` SNR over beam search across all 46,080 routed expert matrices) paired with `mul1_4`/`mcg_4` Metal 4 NAX decode & chunked prefill kernels (`68e28fe444`) and a fresh `384 x 2048` (`786,432`-token) native DeepSeek-V4.1 calibration set covering native `<think>...</think>` reasoning, `<｜DSML｜ calls>` tool calling, structured JSON, multi-language code, STEM/math, bilingual EN/ZH Wikipedia, and FineWeb-Edu.
+![DeepSeek-V4.1-Flash-1214 EXL3 2.0bpw mcg on Apple M5 Ultra](social-card-2p0.png)
+
+Designed to fit comfortably on **192 GB** Apple Silicon Macs (and leave ~98 GiB free on 256 GB Macs), the **`2.0 bpw mcg`** tier (`143.7 GiB` on disk; **`135.7 GiB` weights** + `5.4 GiB` NAX + `8.7 GiB` shared `1M` KV + `8.1 GiB` DSpark = **`157.9 GiB` total wired**) uses TensorFold's new 1024-thread in-place 32 KiB TG-SRAM exact 65,536-state `K=2` Viterbi solver (`156561bb45`, `+0.326 dB` SNR over beam search across all 46,080 routed expert matrices) paired with `mul1_4`/`mcg_4` Metal 4 NAX decode & chunked prefill kernels (`68e28fe444`) and a fresh `384 x 2048` (`786,432`-token) native DeepSeek-V4.1 calibration set covering native `<think>...</think>` reasoning, `<｜DSML｜ calls>` tool calling, structured JSON, multi-language code, STEM/math, bilingual EN/ZH Wikipedia, and FineWeb-Edu.
+
+- **Hugging Face Model Repo:** [`BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw-dense6bpw-mcg`](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw-dense6bpw-mcg) (pinned weights revision `daf74f3da88c415dbce3e577bb76082f343515dd`)
 
 ```bash
+# Download 2.0 bpw EXL3 checkpoint (pinned weights revision, 143.7 GiB)
+hf download BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw-dense6bpw-mcg \
+  --revision daf74f3da88c415dbce3e577bb76082f343515dd \
+  --local-dir "$HOME/models/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw-dense6bpw-mcg"
+
 # Serve on 0.0.0.0:8888 (auto-selects 192 GB / 256 GB shared 1M KV or 512 GB 8 x 1M KV)
 ./serve_target_2p0.sh up 8888
 ```
@@ -340,7 +349,7 @@ Designed to fit comfortably on **192 GB** Apple Silicon Macs (and leave ~98 GiB 
 
 ### `2.0 bpw mcg` `recipe-harness` Qualification (`20261215-183701-quick` + `20261215-182748-prefill`, `a72350817e`)
 
-Live interactive results: **[Run `20261215-183701-quick` Dossier](https://recipes.c21r.com/target/dsv41-1214-exl3-2bpw-mcg-m5/20261215-183701-quick/)** | **[128K Prefill Gate (`20261215-182748-prefill`)](https://recipes.c21r.com/target/dsv41-1214-exl3-2bpw-mcg-m5/20261215-182748-prefill/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-2bpw-mcg-m5/)**
+Live interactive results: **[Run `20261215-183701-quick` Dossier](https://recipes.c21r.com/target/dsv41-1214-exl3-2bpw-mcg-m5/20261215-183701-quick/)** | **[128K Prefill Gate (`20261215-182748-prefill`)](https://recipes.c21r.com/target/dsv41-1214-exl3-2bpw-mcg-m5/20261215-182748-prefill/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-2bpw-mcg-m5/)** | **[Hugging Face Model Card](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw-dense6bpw-mcg)**
 
 - **Thinking Off** (`max_tokens=16,384`): **10/10 (100.0%)** | **75.8 tok/s** | 5,230 completion tokens | 69.0s total | 0 truncated
 - **Thinking On** (`max_tokens=50,176`): **10/10 (100.0%)** | **61.7 tok/s** | 3,226 completion tokens | 8,340 reasoning chars | 52.3s total | 0 truncated | 0 `<think>` leaks
@@ -368,4 +377,4 @@ Live interactive results: **[Run `20261215-183701-quick` Dossier](https://recipe
 - [`bench_dsv41.py`](bench_dsv41.py) - Standardized single-stream, concurrency (`c=4`/`c=8`), and long-prefill benchmark
 - [`targets/`](targets/) - `recipe-harness` target definitions (`2.0`, `2.5`, `DERISKED 2.5`, `3.0`, `3.5`, and `4.0 bpw mcg`)
 - [`results/`](results/) & [`evidence/`](evidence/) - Raw JSON receipts and scrubbed qualification bundles (`quick-2p0-mcg/`, `quick-derisked-2p5-mcg/`, `quick-3p0-mcg/`, `quick-3p5-mcg/`, `quick-4p0-mcg/`)
-- [`social-card.png`](social-card.png) - High-resolution benchmark summary card
+- [`social-card.png`](social-card.png) / [`social-card-2p0.png`](social-card-2p0.png) - High-resolution benchmark summary cards
