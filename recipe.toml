@@ -12,7 +12,7 @@ engram_note = "Pack upstream 1214 model-00047/00048-of-00048.safetensors via Ten
 tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
 tensorfold_branch = "dsv41-exl3-metal"
 tensorfold_pr = "https://github.com/ashhart/TensorFold/pull/7717"
-tensorfold_sha = "e76b7e0f99ec620b3d6ab409a98d731b1652fb01"
+tensorfold_sha = "8cf1d914ad42f8560ef261d3cef69e86ce924db8"
 build_cmd = "zig build dsv41-metal-serve -Doptimize=ReleaseFast -Dcpu=native"
 
 [local]
