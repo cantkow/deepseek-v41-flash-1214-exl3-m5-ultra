@@ -1,0 +1,107 @@
+{
+ "turn1": {
+  "status": 200,
+  "text": "The Danube, the Rhine, and the Volga.",
+  "reasoning": "",
+  "ttft": 2.14,
+  "ttft_any": 2.14,
+  "usage": {
+   "prompt_tokens": 4517,
+   "completion_tokens": 12,
+   "total_tokens": 4529,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "s": 2.243,
+  "finish": "stop",
+  "tool_calls": null
+ },
+ "turn2": {
+  "status": 200,
+  "text": "The Volga is the longest of the three \u2014 about 3,530 km (2,190 mi). The Danube is roughly 2,850 km and the Rhine about 1,230 km.",
+  "reasoning": "",
+  "ttft": 0.069,
+  "ttft_any": 0.069,
+  "usage": {
+   "prompt_tokens": 4538,
+   "completion_tokens": 42,
+   "total_tokens": 4580,
+   "prompt_tokens_details": {
+    "cached_tokens": 4529
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "s": 0.484,
+  "finish": "stop",
+  "tool_calls": null
+ },
+ "turn3": {
+  "status": 200,
+  "text": "The Rhine is the shortest of the three, at roughly 1,230 km (760 mi).",
+  "reasoning": "",
+  "ttft": 0.066,
+  "ttft_any": 0.066,
+  "usage": {
+   "prompt_tokens": 4587,
+   "completion_tokens": 21,
+   "total_tokens": 4608,
+   "prompt_tokens_details": {
+    "cached_tokens": 4580
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "s": 0.294,
+  "finish": "stop",
+  "tool_calls": null
+ },
+ "turn3_again": {
+  "status": 200,
+  "text": "The Rhine is the shortest of the three, at roughly 1,230 km (760 mi).",
+  "reasoning": "",
+  "ttft": 0.012,
+  "ttft_any": 0.012,
+  "usage": {
+   "prompt_tokens": 4587,
+   "completion_tokens": 21,
+   "total_tokens": 4608,
+   "prompt_tokens_details": {
+    "cached_tokens": 4587
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "s": 0.23,
+  "finish": "stop",
+  "tool_calls": null
+ },
+ "turn3_cold": {
+  "status": 200,
+  "text": "The Rhine is the shortest of the three, at about 1,230 km (760 mi).",
+  "reasoning": "",
+  "ttft": 0.192,
+  "ttft_any": 0.192,
+  "usage": {
+   "prompt_tokens": 4588,
+   "completion_tokens": 21,
+   "total_tokens": 4609,
+   "prompt_tokens_details": {
+    "cached_tokens": 4508
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "s": 0.374,
+  "finish": "stop",
+  "tool_calls": null
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "spec": {
+  "context": 1048576,
+  "hops": 4,
+  "file_tokens": 2500,
+  "system_tokens": 12000,
+  "max_tokens": 1024,
+  "seed": "agentic-1",
+  "thinking": false,
+  "temperature": 0.0,
+  "tool_choice": "auto"
+ },
+ "trail": [
+  "app/main.py",
+  "jobs/queue_packet.py",
+  "legacy/buffer_session.py",
+  "core/session_table.py",
+  "jobs/buffer_vector.py"
+ ],
+ "want": 357,
+ "answer": 357,
+ "why": null,
+ "reads": {
+  "app/main.py": 1,
+  "jobs/queue_packet.py": 1,
+  "legacy/buffer_session.py": 1,
+  "core/session_table.py": 1,
+  "jobs/buffer_vector.py": 1
+ },
+ "turns": [
+  {
+   "status": 200,
+   "finish": "tool_calls",
+   "prompt_tokens": 12180,
+   "cached_tokens": 0,
+   "completion_tokens": 40,
+   "ttft": 5.933,
+   "seconds": 6.102,
+   "fingerprint": "d6b1551b3f3e",
+   "text": "",
+   "reasoning_chars": 0,
+   "calls": [
+    {
+     "name": "read_file",
+     "arguments": "{\"path\":\"app/main.py\"}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "status": 200,
+   "finish": "tool_calls",
+   "prompt_tokens": 12266,
+   "cached_tokens": 12220,
+   "completion_tokens": 43,
+   "ttft": 0.256,
+   "seconds": 0.458,
+   "fingerprint": "4af0cda3f208",
+   "text": "",
+   "reasoning_chars": 0,
+   "calls": [
+    {
+     "name": "read_file",
+     "arguments": "{\"path\":\"jobs/queue_packet.py\"}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "status": 200,
+   "finish": "tool_calls",
+   "prompt_tokens": 14738,
+   "cached_tokens": 12309,
+   "completion_tokens": 43,
+   "ttft": 1.7,
+   "seconds": 1.908,
+   "fingerprint": "3c354f606693",
+   "text": "",
+   "reasoning_chars": 0,
+   "calls": [
+    {
+     "name": "read_file",
+     "arguments": "{\"path\":\"legacy/buffer_session.py\"}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "status": 200,
+   "finish": "tool_calls",
+   "prompt_tokens": 17186,
+   "cached_tokens": 14781,
+   "completion_tokens": 42,
+   "ttft": 1.693,
+   "seconds": 1.905,
+   "fingerprint": "80e5b8296b37",
+   "text": "",
+   "reasoning_chars": 0,
+   "calls": [
+    {
+     "name": "read_file",
+     "arguments": "{\"path\":\"core/session_table.py\"}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "status": 200,
+   "finish": "tool_calls",
+   "prompt_tokens": 19661,
+   "cached_tokens": 17228,
+   "completion_tokens": 42,
+   "ttft": 1.703,
+   "seconds": 1.98,
+   "fingerprint": "8279130588f2",
+   "text": "",
+   "reasoning_chars": 0,
+   "calls": [
+    {
+     "name": "read_file",
+     "arguments": "{\"path\":\"jobs/buffer_vector.py\"}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "status": 200,
+   "finish": "tool_calls",
+   "prompt_tokens": 22047,
+   "cached_tokens": 19703,
+   "completion_tokens": 38,
+   "ttft": 1.724,
+   "seconds": 1.939,
+   "fingerprint": "6b4e802be5bf",
+   "text": "",
+   "reasoning_chars": 0,
+   "calls": [
+    {
+     "name": "submit_answer",
+     "arguments": "{\"value\":357}"
+    }
+   ],
+   "error": null
+  }
+ ]
+}

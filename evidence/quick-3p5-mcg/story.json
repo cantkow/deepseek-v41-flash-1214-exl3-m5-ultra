@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "summary": "direct: 65.3 tok/s, 532w, ttft=0.12s [OK]; thinking: 70.0 tok/s, 440w, rt=320, ttft=4.78s [OK]",
+ "prompt": "Write a vivid, self-contained 500-word short story about a lighthouse keeper who discovers an unexplained radio signal during a winter storm. Output only the story itself.",
+ "cases": [
+  {
+   "mode": "direct",
+   "thinking": false,
+   "ok": true,
+   "reasons": [],
+   "status": 200,
+   "finish": "stop",
+   "words": 532,
+   "completion_tokens": 657,
+   "reasoning_tokens": 0,
+   "reasoning_chars": 0,
+   "ttft_any_s": 0.123,
+   "ttft_content_s": 0.123,
+   "elapsed_s": 10.172,
+   "decode_tps": 65.3,
+   "wall_tps": 64.6,
+   "leak": false,
+   "loop": false,
+   "excerpt": "The storm had been chewing at the cliffs for three days, and by the fourth, Elias stopped pretending he could hear anything but wind. He kept the lamp turning, kept the log, kept the kettle hot. The radio in the corner of the watch room\u2014an old marine set he nursed like a sick relative\u2014coughed static whenever he turned the dial, which was why it took him a full minute to understand the sound was not static at all.\n\nIt was a voice. Or something arranged like one: a low, patient sequence of tones, up and down, regular as a pulse. Elias leaned close until his breath fogged the speaker grille. The ",
+   "error": null
+  },
+  {
+   "mode": "thinking",
+   "thinking": true,
+   "ok": true,
+   "reasons": [],
+   "status": 200,
+   "finish": "stop",
+   "words": 440,
+   "completion_tokens": 867,
+   "reasoning_tokens": 320,
+   "reasoning_chars": 1412,
+   "ttft_any_s": 0.188,
+   "ttft_content_s": 4.78,
+   "elapsed_s": 12.565,
+   "decode_tps": 70.0,
+   "wall_tps": 69.0,
+   "leak": false,
+   "loop": false,
+   "excerpt": "The storm arrived at half past three, swallowing the lighthouse in wind and wet snow before Nils could finish his tea. He set the cup down, went up the sixty-two spiral steps, and checked the lamp. Its beam swung out into a white blindness that erased both sea and sky. Below, the radio room crackled with static and the usual dead air of winter.\n\nHe had kept the light on Carrick Rock for nineteen years. He knew every sound the old tower made: the groan of the gallery rail, the rattle of the storm shutter, the low hum of the generator. What he did not know was the signal that came through at fou",
+   "error": null
+  }
+ ]
+}

@@ -1,7 +1,8 @@
-# DeepSeek-V4.1-Flash-1214 (EXL3 3.0 bpw & 2.5 bpw mcg + DSpark, 1M Context) on Apple M5 Ultra
+# DeepSeek-V4.1-Flash-1214 (EXL3 3.5 / 3.0 / 2.5 bpw mcg + DSpark, 1M Context) on Apple M5 Ultra
 
 ![DeepSeek-V4.1-Flash-1214 EXL3 2.5bpw mcg on 256 GB Apple M5 Ultra](social-card.png)
 
+- **`3.5 bpw mcg` (512 GB M5 Ultra High-Precision):** **[Live Telemetry Dossier (`20261215-060945-quick`)](https://recipes.c21r.com/target/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/20261215-060945-quick/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/)** | **[Hugging Face Model Card](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-3.5bpw-dense6bpw-mcg)**
 - **`3.0 bpw mcg` (256 GB M5 Ultra, Wave 5 `8cf1d914ad`):** **[Live Telemetry Dossier (`20261215-032352-quick`)](https://recipes.c21r.com/target/dsv41-1214-exl3-3bpw-mcg-m5/20261215-032352-quick/)** | **[128K Prefill Gate (`20261215-032227-prefill`)](https://recipes.c21r.com/target/dsv41-1214-exl3-3bpw-mcg-m5/20261215-032227-prefill/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-3bpw-mcg-m5/)** | **[Hugging Face Model Card](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-3.0bpw-dense6bpw-mcg)**
 - **`2.5 bpw mcg` (256 GB M5 Ultra, Wave 5 `e76b7e0f99`):** **[Live Telemetry Dossier (`20261215-023439-quick`)](https://recipes.c21r.com/target/dsv41-1214-exl3-2p5bpw-mcg-m5/20261215-023439-quick/)** | **[128K Prefill Gate (`20261215-021639-prefill`)](https://recipes.c21r.com/target/dsv41-1214-exl3-2p5bpw-mcg-m5/20261215-021639-prefill/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-2p5bpw-mcg-m5/)** | **[Hugging Face Model Card](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-2.5bpw-dense6bpw-mcg)**
 - **`3.0 bpw mcg` (512 GB M5 Ultra Flagship):** **[Live Telemetry Dossier (`20261214-225417-quick`)](https://recipes.c21r.com/target/dsv41-1214-exl3-3bpw-mcg-m5-ultra/20261214-225417-quick/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-3bpw-mcg-m5-ultra/)**
@@ -183,11 +184,57 @@ Live interactive results: **[Run `20261215-032352-quick` Dossier](https://recipe
 - **Wave 5 `bench_dsv41.py` (`results/bench_3p0_mcg_256gb_wave5_8cf1d914ad.json`, 256 GB M5 Ultra):** `c=1` **`209.0 tok/s`** JSON / `132.1` code / `128.8` thinking / `87.5` prose; `c=4` **`364.8 tok/s`** (`91.2/stream`, **+51.8%** vs prior `53602de30` `240.3 tok/s`); `c=8` **`454.1 tok/s`** (`56.8/stream`, **+60.7%** vs prior `282.5 tok/s`); Cold prefill `14.3K` **`3,874.4 tok/s`** / `57.0K` **`4,204.4 tok/s`** (**+59.7%** vs prior `2,633.0 tok/s`).
 - **512 GB Flagship Baseline (`20261214-225417-quick`, `53602de30`):** **[Dossier](https://recipes.c21r.com/target/dsv41-1214-exl3-3bpw-mcg-m5-ultra/20261214-225417-quick/)** | **[Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-3bpw-mcg-m5-ultra/)** (`10/10` off & on, GSM8K `49/50`, MMLU `50/57`, Vision `6/6`, ASM `4/4`, `results/bench_3p0_mcg.json`).
 
+## `3.5 bpw mcg` High-Precision Tier (512 GB Apple M5 Ultra)
+
+For **512 GB** Macs (`M3 Ultra` / `M5 Ultra`) wanting virtually native FP8+FP4 fidelity, [`BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-3.5bpw-dense6bpw-mcg`](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-3.5bpw-dense6bpw-mcg) (`239.0 GiB` on disk; `230.6 GiB` weights + `5.4 GiB` NAX + `27.1 GiB` full `8 × 1M` KV + `8.1 GiB` DSpark) hits **`+0.239%` overall ΔPPL**, **`-0.138%` Code ΔPPL**, **`+0.025%` Technical ΔPPL**, **`0.0348` FP64 KL**, and **`96.97%` Code Top-1**:
+
+```bash
+# Download 3.5 bpw mcg checkpoint
+hf download BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-3.5bpw-dense6bpw-mcg \
+  --local-dir "$HOME/models/DeepSeek-V4.1-Flash-1214-EXL3-3.5bpw-dense6bpw-mcg"
+
+# Serve on 0.0.0.0:8888 (full 8 x 1M KV slots, 32 GiB prompt cache, DSpark + vision)
+./serve_target_3p5.sh up 8888
+```
+
+### Full-Vocab FP64 Logit Eval (`3.5 bpw mcg`, `65,472` Tokens vs Native FP8+FP4)
+
+| Split | Native Gold PPL | `3.5 bpw mcg` PPL | Delta PPL | FP64 KL | Rev KL | Top-1 | Top-5 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Overall** | `7.196` | `7.213` | **+0.239%** | **0.0348** | `0.0351` | **93.64%** | **99.70%** |
+| **Code** | `2.230` | `2.227` | **-0.138%** | **0.0271** | `0.0271` | **96.97%** | **99.76%** |
+| **Technical** | `12.538` | `12.542` | **+0.025%** | **0.0339** | `0.0358` | **92.55%** | **99.73%** |
+| **Wiki** | `7.120` | `7.130` | **+0.144%** | **0.0390** | `0.0383` | **93.05%** | **99.71%** |
+| **C4** | `13.469` | `13.594` | **+0.930%** | **0.0392** | `0.0393` | **92.00%** | **99.60%** |
+
+### `3.5 bpw mcg` `recipe-harness` Qualification (`20261215-060945-quick`, 512 GB M5 Ultra)
+
+Live interactive results: **[Run `20261215-060945-quick` Dossier](https://recipes.c21r.com/target/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/20261215-060945-quick/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/)**
+
+- **Thinking Off** (`max_tokens=16,384`): **10/10 (100.0%)** | **53.0 tok/s** | 5,331 completion tokens | 100.7s total | 0 truncated
+- **Thinking On** (`max_tokens=50,176`): **10/10 (100.0%)** | **41.5 tok/s** | 3,012 completion tokens | 7,852 reasoning chars | 72.7s total | 0 truncated | 0 `<think>` leaks
+
+| # | Question | Dimension | Ground Truth | Thinking Off | Thinking On | Delta | Trace |
+|---:|---|---|---:|---|---|---|---|
+| 1 | `river-capacity` | Premise faithfulness (anti-memorization) | `3` | **PASS** (`3`, 39.1 tok/s, 19.20s, 751 tok) | **PASS** (`3`, 35.8 tok/s, 18.72s, 670 tok, 2,681c think) | both pass | [Before/After](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/river-capacity/) |
+| 2 | `syllogism` | Formal quantifier and syllogistic logic | `C` | **PASS** (`C`, 49.7 tok/s, 6.19s, 308 tok) | **PASS** (`C`, 35.7 tok/s, 4.71s, 168 tok, 489c think) | both pass | [Before/After](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/syllogism/) |
+| 3 | `knights-knaves` | Self-referential truth-table deduction | `Bob` | **PASS** (`Bob`, 50.1 tok/s, 12.29s, 616 tok) | **PASS** (`Bob`, 40.5 tok/s, 9.15s, 371 tok, 786c think) | both pass | [Before/After](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/knights-knaves/) |
+| 4 | `scheduling-csp` | Constraint satisfaction and ordering | `Delta` | **PASS** (`Delta`, 45.3 tok/s, 9.51s, 431 tok) | **PASS** (`Delta`, 42.1 tok/s, 4.66s, 196 tok, 542c think) | both pass | [Before/After](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/scheduling-csp/) |
+| 5 | `bayes-base-rate` | Conditional probability (base-rate Bayes) | `25` | **PASS** (`25`, 52.4 tok/s, 5.21s, 273 tok) | **PASS** (`25`, 47.5 tok/s, 3.45s, 164 tok, 313c think) | both pass | [Before/After](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/bayes-base-rate/) |
+| 6 | `state-tracking` | Sequential state tracking and mutation | `23` | **PASS** (`23`, 58.5 tok/s, 5.80s, 339 tok) | **PASS** (`23`, 34.1 tok/s, 5.10s, 174 tok, 508c think) | both pass | [Before/After](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/state-tracking/) |
+| 7 | `code-trace` | Algorithmic control-flow simulation | `68` | **PASS** (`68`, 62.3 tok/s, 8.66s, 540 tok) | **PASS** (`68`, 61.7 tok/s, 6.71s, 414 tok, 527c think) | both pass | [Before/After](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/code-trace/) |
+| 8 | `adversarial-pigeonhole` | Adversarial worst-case combinatorics | `21` | **PASS** (`21`, 61.2 tok/s, 19.35s, 1,184 tok) | **PASS** (`21`, 38.8 tok/s, 9.67s, 375 tok, 1,103c think) | both pass | [Before/After](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/adversarial-pigeonhole/) |
+| 9 | `modular-crt` | Modular arithmetic (staggered schedules) | `58` | **PASS** (`58`, 65.8 tok/s, 9.59s, 631 tok) | **PASS** (`58`, 44.8 tok/s, 6.95s, 311 tok, 513c think) | both pass | [Before/After](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/modular-crt/) |
+| 10 | `dedup-invariant` | Non-linear ratio conservation invariant | `100` | **PASS** (`100`, 53.1 tok/s, 4.86s, 258 tok) | **PASS** (`100`, 47.8 tok/s, 3.54s, 169 tok, 390c think) | both pass | [Before/After](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/dedup-invariant/) |
+
+- **Additional `quick` checks (`53602de30`):** **GSM8K-50 `50/50 (100.0%)`**, **MMLU-57 `48/57 (84.2%)`**, **Vision `6/6 (100%)`**, **Agentic Hermes `PASS`** (`4/4` modules, `0` repeats, `88.8%` warm cache, `14.3s`), **ASM `4/4`** (`110.5 tok/s`), **Chain `4/4`** (`104.8 tok/s` story), **Story `PASS`** (`65.3` direct / `70.0 tok/s` thinking narrative prose), **Sampling `9/9`**, **Tools `1/1`**, **TTFT-Hello `PASS`** (`53 ms` hello / `4 ms` warm), **URLs `PASS`**, **Speculative `99.0 vs 49.4 tok/s (2.00x)`**.
+- **`bench_dsv41.py` (`results/bench_3p5_mcg.json`):** `c=1` `79.1` tech essay / `123.3` code / **`180.7`** JSON / `119.4` code-thinking · `c=4` **`241.8 tok/s`** · `c=8` **`272.7 tok/s`** · Cold prefill `12.9K` **`2,464.4 tok/s`** / `51.5K` **`2,598.9 tok/s`**.
+
 ## Repository Contents
 
 - [`recipe.toml`](recipe.toml) - Pinned HF model revision, TensorFold branch/commit, and serving defaults
-- [`serve_target.sh`](serve_target.sh) / [`serve_target_3p0.sh`](serve_target_3p0.sh) - Ready-to-run `up` / `down` / `status` server launchers (`0.0.0.0:8888`)
+- [`serve_target.sh`](serve_target.sh) / [`serve_target_3p0.sh`](serve_target_3p0.sh) / [`serve_target_3p5.sh`](serve_target_3p5.sh) - Ready-to-run `up` / `down` / `status` server launchers (`0.0.0.0:8888`)
 - [`bench_dsv41.py`](bench_dsv41.py) - Standardized single-stream, concurrency (`c=4`/`c=8`), and long-prefill benchmark
-- [`targets/dsv41-1214-exl3-2p5bpw-mcg-m5.toml`](targets/dsv41-1214-exl3-2p5bpw-mcg-m5.toml) / [`targets/dsv41-1214-exl3-3bpw-mcg-m5-ultra.toml`](targets/dsv41-1214-exl3-3bpw-mcg-m5-ultra.toml) - `recipe-harness` target definitions
-- [`results/`](results/) & [`evidence/`](evidence/) - Raw JSON receipts and scrubbed qualification bundles (`quick-3p0-mcg/`)
+- [`targets/`](targets/) - `recipe-harness` target definitions (`2.5`, `3.0`, and `3.5 bpw mcg`)
+- [`results/`](results/) & [`evidence/`](evidence/) - Raw JSON receipts and scrubbed qualification bundles (`quick-3p0-mcg/`, `quick-3p5-mcg/`)
 - [`social-card.png`](social-card.png) - High-resolution benchmark summary card
