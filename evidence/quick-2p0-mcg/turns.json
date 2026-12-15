@@ -1,0 +1,112 @@
+{
+ "turn1": {
+  "status": 200,
+  "id": "chatcmpl-b4448faaba9f8572647ad2dec7e00674",
+  "text": "Three rivers in Europe: the Danube, the Rhine, and the Volga.",
+  "reasoning": "",
+  "ttft": 0.032,
+  "ttft_any": 0.032,
+  "usage": {
+   "prompt_tokens": 4517,
+   "completion_tokens": 17,
+   "total_tokens": 4534,
+   "prompt_tokens_details": {
+    "cached_tokens": 4517
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "s": 0.207,
+  "finish": "stop",
+  "tool_calls": null
+ },
+ "turn2": {
+  "status": 200,
+  "id": "chatcmpl-ff082d5c4f5dd54f8fd1c649d5e7072c",
+  "text": "The Volga is the longest of the three. It runs about 3,530 km (2,193 mi) through Russia, making it the longest river in Europe. The Danube is roughly 2,850 km, and the Rhine",
+  "reasoning": "",
+  "ttft": 0.03,
+  "ttft_any": 0.03,
+  "usage": {
+   "prompt_tokens": 4543,
+   "completion_tokens": 48,
+   "total_tokens": 4591,
+   "prompt_tokens_details": {
+    "cached_tokens": 4543
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "s": 0.442,
+  "finish": "length",
+  "tool_calls": null
+ },
+ "turn3": {
+  "status": 200,
+  "id": "chatcmpl-c6ecb480960edcc7ee214db6dcf39a5a",
+  "text": "The Rhine is the shortest of the three, at about 1,230 km (765 mi). The Danube is roughly 2,850 km, and the Volga is about 3,530 km.",
+  "reasoning": "",
+  "ttft": 0.028,
+  "ttft_any": 0.028,
+  "usage": {
+   "prompt_tokens": 4599,
+   "completion_tokens": 43,
+   "total_tokens": 4642,
+   "prompt_tokens_details": {
+    "cached_tokens": 4599
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "s": 0.425,
+  "finish": "stop",
+  "tool_calls": null
+ },
+ "turn3_again": {
+  "status": 200,
+  "id": "chatcmpl-8aee1832c1c9743f178b6250919d34a2",
+  "text": "The Rhine is the shortest of the three, at about 1,230 km (765 mi). The Danube is roughly 2,850 km, and the Volga is about 3,530 km.",
+  "reasoning": "",
+  "ttft": 0.03,
+  "ttft_any": 0.03,
+  "usage": {
+   "prompt_tokens": 4599,
+   "completion_tokens": 43,
+   "total_tokens": 4642,
+   "prompt_tokens_details": {
+    "cached_tokens": 4599
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "s": 0.425,
+  "finish": "stop",
+  "tool_calls": null
+ },
+ "turn3_cold": {
+  "status": 200,
+  "id": "chatcmpl-ff28890a45db5368ce3b4ef587e975cb",
+  "text": "The Rhine is the shortest of the three, at about 1,230 km (765 mi). The Danube is roughly 2,850 km, and the Volga is about 3,530 km.",
+  "reasoning": "",
+  "ttft": 0.034,
+  "ttft_any": 0.034,
+  "usage": {
+   "prompt_tokens": 4600,
+   "completion_tokens": 43,
+   "total_tokens": 4643,
+   "prompt_tokens_details": {
+    "cached_tokens": 4600
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "s": 0.437,
+  "finish": "stop",
+  "tool_calls": null
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "4096": {
+  "status": 200,
+  "prompt_tokens": 4120,
+  "cached_tokens": 0,
+  "ttft": 1.326,
+  "tok_s": 3107.1,
+  "error": ""
+ },
+ "8192": {
+  "status": 200,
+  "prompt_tokens": 8213,
+  "cached_tokens": 0,
+  "ttft": 2.238,
+  "tok_s": 3669.8,
+  "error": ""
+ },
+ "16384": {
+  "status": 200,
+  "prompt_tokens": 16408,
+  "cached_tokens": 0,
+  "ttft": 4.078,
+  "tok_s": 4023.5,
+  "error": ""
+ },
+ "32768": {
+  "status": 200,
+  "prompt_tokens": 32792,
+  "cached_tokens": 0,
+  "ttft": 7.805,
+  "tok_s": 4201.4,
+  "error": ""
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "summary": "direct: 78.2 tok/s, 759w, ttft=0.01s [OK]; thinking: 78.5 tok/s, 432w, rt=631, ttft=7.95s [OK]",
+ "prompt": "Write a vivid, self-contained 500-word short story about a lighthouse keeper who discovers an unexplained radio signal during a winter storm. Output only the story itself.",
+ "cases": [
+  {
+   "mode": "direct",
+   "thinking": false,
+   "ok": true,
+   "reasons": [],
+   "status": 200,
+   "finish": "stop",
+   "words": 759,
+   "completion_tokens": 1040,
+   "reasoning_tokens": 0,
+   "reasoning_chars": 0,
+   "ttft_any_s": 0.006,
+   "ttft_content_s": 0.006,
+   "elapsed_s": 13.286,
+   "decode_tps": 78.2,
+   "wall_tps": 78.3,
+   "leak": false,
+   "loop": false,
+   "excerpt": "The storm had been chewing at the island for three days, and by the fourth night Elias stopped pretending he could sleep. Wind hammered the shutters. Snow stacked itself against the tower door like a white fist. Inside the lamp room, the great lens turned its slow, patient circle, throwing a blade of light across a sea that had gone black and hostile.\n\nHe was halfway through his midnight log when the radio spoke.\n\nIt wasn\u2019t the Coast Guard channel. It wasn\u2019t the weather band. It was the old shortwave set he kept mostly for company and static, its dials stiff with salt. The needle had wandered ",
+   "error": null
+  },
+  {
+   "mode": "thinking",
+   "thinking": true,
+   "ok": true,
+   "reasons": [],
+   "status": 200,
+   "finish": "stop",
+   "words": 432,
+   "completion_tokens": 1200,
+   "reasoning_tokens": 631,
+   "reasoning_chars": 2830,
+   "ttft_any_s": 0.042,
+   "ttft_content_s": 7.945,
+   "elapsed_s": 15.317,
+   "decode_tps": 78.5,
+   "wall_tps": 78.3,
+   "leak": false,
+   "loop": false,
+   "excerpt": "The storm came off the sea at dusk, dragging a wall of snow across the headland. Keeper Mara Voss stood in the lighthouse gallery, watching the beam sweep the water like a pale blade. The wind hammered the glass; below, waves broke against the rocks with a sound like collapsing timber. She checked the lamp, logged the pressure, and went down to the radio room, where the coast guard channel had dissolved into crackling static.\n\nAt 11:40, the static dropped out. Not faded\u2014dropped, as if a hand had closed a switch. In the sudden quiet, a low tone rose from the speaker: one clear note, held for th",
+   "error": null
+  }
+ ]
+}

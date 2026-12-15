@@ -1,0 +1,17 @@
+{
+ "public": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png",
+  "status": 200,
+  "text": "The image shows four glossy, translucent dice in blue, green, red, and yellow floating against a plain white background."
+ },
+ "loopback": {
+  "url": "https://127.0.0.1/x.png",
+  "status": 400,
+  "text": "{\"error\": {\"message\": \"image URLs must resolve only to public internet addresses\", \"type\": \"invalid_request_error\"}}"
+ },
+ "http": {
+  "url": "http://example.com/x.png",
+  "status": 400,
+  "text": "{\"error\": {\"message\": \"images require data URLs or public HTTPS URLs\", \"type\": \"invalid_request_error\"}}"
+ }
+}
