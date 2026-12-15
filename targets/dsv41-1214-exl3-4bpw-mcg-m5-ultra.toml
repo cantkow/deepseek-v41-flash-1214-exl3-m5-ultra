@@ -1,0 +1,65 @@
+# DeepSeek-V4.1-Flash-1214 (EXL3 4.0 bpw mcg routed experts, 6.0 bpw dense, 8.0 bpw head, full Hessian)
+# with native vision, shared packed Engram tables, and hybrid native-FP8/FP4 DSpark drafts on one 512 GB
+# Apple M5 Ultra Mac Studio (TensorFold native Metal 4 NAX Wave 5+, 1M context window).
+name = "dsv41-1214-exl3-4bpw-mcg-m5-ultra"
+description = "DeepSeek-V4.1-Flash-1214 EXL3 4.0bpw mcg + 6bpw dense + 8bpw head + hybrid DSpark + vision (1M context, Metal 4 NAX Wave 5) on one 512 GB Apple M5 Ultra"
+url = "http://127.0.0.1:$port"
+model = "DeepSeek-V4.1-Flash-1214-EXL3-4.0bpw-mcg"
+model_name = "DeepSeek-V4.1-Flash-1214 (EXL3 4.0bpw mcg + 6bpw dense + DSpark)"
+hardware = "1x Apple M5 Ultra (512 GB unified), macOS"
+engine = "TensorFold native, Metal 4 NAX (dsv41_metal EXL3 NAX Wave 5 + hybrid DSpark)"
+recipe = "https://github.com/BobClawblaw/deepseek-v41-flash-1214-exl3-m5-ultra"
+cwd = "$harness_dir"
+context = 1048576
+
+[vars]
+harness_dir = "CHANGE-ME: this checkout"
+engine_dir = "CHANGE-ME: TensorFold worktree holding tensorfold-dsv41"
+engine_sha = "156561bb4"
+engine_repo = "https://github.com/BobClawblaw/TensorFold.git"
+server_log = "CHANGE-ME: server log file path"
+serve_script = "CHANGE-ME: path to serve_target_4p0.sh"
+port = "8888"
+
+[commands]
+up = '"$serve_script" up $port'
+down = '"$serve_script" down $port || true'
+status = "curl -sf $url/health"
+diagnose = 'tail -20 "$server_log"'
+server_log = 'grep "done chatcmpl-" "$server_log" | tail -n 1'
+
+[session]
+up_retries = 1
+up_timeout = 300
+health_wait = 300
+leave_up = false
+
+[[identity]]
+name = "engine_commit"
+cmd = "git -C $engine_dir rev-parse --short HEAD"
+
+[[identity]]
+name = "binary_sha256"
+cmd = "shasum -a 256 $engine_dir/zig-out/bin/tensorfold-dsv41 | cut -c1-64"
+
+[[identity]]
+name = "served_model"
+cmd = "curl -s $url/v1/models"
+
+[[identity]]
+name = "chip"
+cmd = "sysctl -n machdep.cpu.brand_string hw.memsize iogpu.wired_limit_mb"
+
+[[memory]]
+name = "mac"
+cmd = "memory_pressure | tail -1; sysctl -n vm.swapusage"
+
+[features]
+drafts = true
+structured = false
+sampling = true
+vision_urls = true
+capacity = false
+max_concurrency = 8
+thinking = true
+prompt_cache = true

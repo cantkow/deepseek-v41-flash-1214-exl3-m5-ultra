@@ -1,0 +1,92 @@
+{
+  "label": "1214_4p0_mcg",
+  "model": "DeepSeek-V4.1-Flash-1214-EXL3-4.0bpw-mcg",
+  "single": {
+    "prose_off": {
+      "prompt_tokens": 30,
+      "completion_tokens": 511,
+      "ttft_s": 0.1167,
+      "wall_s": 6.5186,
+      "decode_tok_s": 79.66,
+      "e2e_tok_s": 78.39,
+      "prefill_tok_s": 257.1,
+      "content_preview": "# Apple Silicon Unified Memory Bandwidth and Mixture-of-Experts LLM Decode Latency\n\nLarge language models based on Mixture-of-Experts (MoE) architectures, such ",
+      "reasoning_len": 0
+    },
+    "code_off": {
+      "prompt_tokens": 46,
+      "completion_tokens": 512,
+      "ttft_s": 0.1358,
+      "wall_s": 4.3656,
+      "decode_tok_s": 120.81,
+      "e2e_tok_s": 117.28,
+      "prefill_tok_s": 338.7,
+      "content_preview": "# Thread-Safe LRU Cache with TTL Expiration\n\nBelow is a complete, well-commented implementation of a thread-safe LRU cache with TTL (time-to-live) expiration. I",
+      "reasoning_len": 0
+    },
+    "json_off": {
+      "prompt_tokens": 48,
+      "completion_tokens": 512,
+      "ttft_s": 0.1404,
+      "wall_s": 3.1264,
+      "decode_tok_s": 171.13,
+      "e2e_tok_s": 163.77,
+      "prefill_tok_s": 341.8,
+      "content_preview": "{\n  \"services\": [\n    {\n      \"id\": \"svc-auth\",\n      \"name\": \"auth-service\",\n      \"port\": 8001,\n      \"cpu_limit\": \"500m\",\n      \"mem_mib\": 512,\n      \"endpoi",
+      "reasoning_len": 0
+    },
+    "code_on_sampled": {
+      "prompt_tokens": 55,
+      "completion_tokens": 512,
+      "ttft_s": 0.1938,
+      "wall_s": 5.661,
+      "decode_tok_s": 93.47,
+      "e2e_tok_s": 90.44,
+      "prefill_tok_s": 283.8,
+      "content_preview": "",
+      "reasoning_len": 1817
+    }
+  },
+  "concurrent": {
+    "c4_code_off": {
+      "streams": 4,
+      "total_tokens": 1536,
+      "wall_s": 5.342,
+      "agg_tok_s": 287.56,
+      "per_stream_tok_s": 71.89,
+      "max_ttft_s": 0.4936
+    },
+    "c8_code_off": {
+      "streams": 8,
+      "total_tokens": 3072,
+      "wall_s": 7.494,
+      "agg_tok_s": 409.9,
+      "per_stream_tok_s": 51.24,
+      "max_ttft_s": 0.5118
+    }
+  },
+  "prefill": {
+    "cold_8192": {
+      "prompt_tokens": 12923,
+      "completion_tokens": 64,
+      "ttft_s": 3.4564,
+      "wall_s": 4.032,
+      "decode_tok_s": 109.45,
+      "e2e_tok_s": 15.87,
+      "prefill_tok_s": 3738.9,
+      "content_preview": "The engine replicates write-ahead segments across NVMe namespaces using deterministic checksums, ring buffers, and lock-free epoch reclamation, while each shard",
+      "reasoning_len": 0
+    },
+    "cold_32768": {
+      "prompt_tokens": 51533,
+      "completion_tokens": 48,
+      "ttft_s": 12.4729,
+      "wall_s": 12.8571,
+      "decode_tok_s": 122.33,
+      "e2e_tok_s": 3.73,
+      "prefill_tok_s": 4131.6,
+      "content_preview": "The engine replicates write-ahead segments across NVMe namespaces using deterministic checksums, ring buffers, and lock-free epoch reclamation. Each shard track",
+      "reasoning_len": 0
+    }
+  }
+}

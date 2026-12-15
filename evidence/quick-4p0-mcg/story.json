@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "summary": "direct: 72.5 tok/s, 554w, ttft=0.01s [OK]; thinking: 67.6 tok/s, 446w, rt=431, ttft=6.09s [OK]",
+ "prompt": "Write a vivid, self-contained 500-word short story about a lighthouse keeper who discovers an unexplained radio signal during a winter storm. Output only the story itself.",
+ "cases": [
+  {
+   "mode": "direct",
+   "thinking": false,
+   "ok": true,
+   "reasons": [],
+   "status": 200,
+   "finish": "stop",
+   "words": 554,
+   "completion_tokens": 712,
+   "reasoning_tokens": 0,
+   "reasoning_chars": 0,
+   "ttft_any_s": 0.005,
+   "ttft_content_s": 0.005,
+   "elapsed_s": 9.811,
+   "decode_tps": 72.5,
+   "wall_tps": 72.6,
+   "leak": false,
+   "loop": false,
+   "excerpt": "The storm had been chewing at the lighthouse for three days, and Keeper Alistair Finch had stopped hearing it. It was just the air now\u2014a constant, grinding roar that lived in the stone walls, in his teeth, in the marrow of his bones. He\u2019d made his rounds, oiled the great lamp\u2019s gears, and stocked the coal stove until the iron glowed cherry-red. His world had shrunk to the small, warm room at the tower\u2019s base and the howling dark beyond the reinforced glass.\n\nHe was sipping a mug of tea, scalding his tongue, when the radio chattered.\n\nIt wasn't the usual maritime band, a crackle of static and d",
+   "error": null
+  },
+  {
+   "mode": "thinking",
+   "thinking": true,
+   "ok": true,
+   "reasons": [],
+   "status": 200,
+   "finish": "stop",
+   "words": 446,
+   "completion_tokens": 980,
+   "reasoning_tokens": 431,
+   "reasoning_chars": 1924,
+   "ttft_any_s": 0.043,
+   "ttft_content_s": 6.094,
+   "elapsed_s": 14.532,
+   "decode_tps": 67.6,
+   "wall_tps": 67.4,
+   "leak": false,
+   "loop": false,
+   "excerpt": "The storm arrived at Grey Head like a fist against the door. Wind screamed through the gallery, and snow struck the lighthouse glass in handfuls. Inside, Elias kept the lamp turning, checked the oil, and listened to the radio crackle its usual litany of coastguard warnings and dead air.\n\nAt 2:14 a.m., the static changed.\n\nIt thinned, as if a hand had brushed it aside, and beneath it came a signal: three low tones, a pause, five high tones, a pause, then a voice\u2014or something shaped like one\u2014breathing numbers in no language Elias knew. He turned the dial. The signal followed. He switched the rec",
+   "error": null
+  }
+ ]
+}
