@@ -17,6 +17,19 @@ mkdir -p "$STATE_DIR"
 PIDFILE="${PIDFILE:-$STATE_DIR/dsv41-1214-exl3-2p5bpw-mcg-server.pid}"
 LOGFILE="${LOGFILE:-$STATE_DIR/dsv41-1214-exl3-2p5bpw-mcg-server.log}"
 
+# Auto-detect pinned JPEG (libjpeg-turbo 3.1.4.1) and WebP (libwebp 1.6.0) decoders for --vision
+TF_LIB_DIR="$(cd "$(dirname "$TF_BIN")/.." 2>/dev/null && pwd)/lib"
+if [ -z "${TENSORFOLD_LIBTURBOJPEG:-}" ]; then
+  for p in "$TF_LIB_DIR/libturbojpeg.0.dylib" "$HOME/.local/lib/libturbojpeg.0.dylib"; do
+    if [ -f "$p" ]; then export TENSORFOLD_LIBTURBOJPEG="$p"; break; fi
+  done
+fi
+if [ -z "${TENSORFOLD_LIBWEBP:-}" ]; then
+  for p in "$TF_LIB_DIR/libwebpdecoder.3.dylib" "$HOME/.local/lib/libwebpdecoder.3.dylib"; do
+    if [ -f "$p" ]; then export TENSORFOLD_LIBWEBP="$p"; break; fi
+  done
+fi
+
 case "$ACTION" in
   up)
     if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
@@ -34,6 +47,7 @@ case "$ACTION" in
       TF_DSV41_DRAFT_PLAIN_STREAMS="${TF_DSV41_DRAFT_PLAIN_STREAMS:-9}" \
       TF_DSV41_CALIB="${TF_DSV41_CALIB:-measure}" \
       ${TENSORFOLD_LIBTURBOJPEG:+TENSORFOLD_LIBTURBOJPEG="$TENSORFOLD_LIBTURBOJPEG"} \
+      ${TENSORFOLD_LIBWEBP:+TENSORFOLD_LIBWEBP="$TENSORFOLD_LIBWEBP"} \
       TENSORFOLD_NO_UPDATE_CHECK=1 \
       caffeinate -i -u "$TF_BIN" serve \
         "$MODEL" \
