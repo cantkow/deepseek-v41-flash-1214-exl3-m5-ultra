@@ -184,9 +184,18 @@ Live interactive results: **[Run `20261215-032352-quick` Dossier](https://recipe
 - **Wave 5 `bench_dsv41.py` (`results/bench_3p0_mcg_256gb_wave5_8cf1d914ad.json`, 256 GB M5 Ultra):** `c=1` **`209.0 tok/s`** JSON / `132.1` code / `128.8` thinking / `87.5` prose; `c=4` **`364.8 tok/s`** (`91.2/stream`, **+51.8%** vs prior `53602de30` `240.3 tok/s`); `c=8` **`454.1 tok/s`** (`56.8/stream`, **+60.7%** vs prior `282.5 tok/s`); Cold prefill `14.3K` **`3,874.4 tok/s`** / `57.0K` **`4,204.4 tok/s`** (**+59.7%** vs prior `2,633.0 tok/s`).
 - **512 GB Flagship Baseline (`20261214-225417-quick`, `53602de30`):** **[Dossier](https://recipes.c21r.com/target/dsv41-1214-exl3-3bpw-mcg-m5-ultra/20261214-225417-quick/)** | **[Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-3bpw-mcg-m5-ultra/)** (`10/10` off & on, GSM8K `49/50`, MMLU `50/57`, Vision `6/6`, ASM `4/4`, `results/bench_3p0_mcg.json`).
 
+#### `3.0 bpw mcg` 3D Voxel Diorama & Z-Fighting Benchmarks (`20261215-060328-voxel` + `20261215-061704-voxel-coral`)
+
+| Scene | Mode | Themes | Dup Voxels | Coplanar Pairs | Max Z-Fight (px) | Orbit Delta | Tokens / Decode | Live Links |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| **Terraced Aqueduct & Botanical Glasshouse** | `direct` | **6/6** | 26 | 78 | **8 px** (<= 32 px) | 28.3 | `16,415` @ **105.0 tok/s** | [3D Scene](https://recipes.c21r.com/voxel/dsv41-1214-exl3-3bpw-mcg-m5/terraced-aqueduct-glasshouse.direct.scene.html) \| [Turntable](https://recipes.c21r.com/voxel/dsv41-1214-exl3-3bpw-mcg-m5/terraced-aqueduct-glasshouse.direct.turntable.png) |
+| **Terraced Aqueduct & Botanical Glasshouse** | `thinking` | **6/6** | 4 | 88 | 41 px (5 patches) | 25.3 | `42,392` @ **66.7 tok/s** | [3D Scene](https://recipes.c21r.com/voxel/dsv41-1214-exl3-3bpw-mcg-m5/terraced-aqueduct-glasshouse.thinking.scene.html) \| [Turntable](https://recipes.c21r.com/voxel/dsv41-1214-exl3-3bpw-mcg-m5/terraced-aqueduct-glasshouse.thinking.turntable.png) |
+| **The Sunken Coral Metro Station** | `direct` | **6/6** | 4 | 16 | **0 px** | 48.1 | `13,167` @ **87.0 tok/s** | [3D Scene](https://recipes.c21r.com/voxel/dsv41-1214-exl3-3bpw-mcg-m5/sunken-coral-metro.direct.scene.html) \| [Turntable](https://recipes.c21r.com/voxel/dsv41-1214-exl3-3bpw-mcg-m5/sunken-coral-metro.direct.turntable.png) |
+| **The Sunken Coral Metro Station** | `thinking` | **6/6** | 6 | 12 | 103 px (6 patches) | 46.8 | `38,570` @ **67.4 tok/s** | [3D Scene](https://recipes.c21r.com/voxel/dsv41-1214-exl3-3bpw-mcg-m5/sunken-coral-metro.thinking.scene.html) \| [Turntable](https://recipes.c21r.com/voxel/dsv41-1214-exl3-3bpw-mcg-m5/sunken-coral-metro.thinking.turntable.png) |
+
 ## `3.5 bpw mcg` High-Precision Tier (512 GB Apple M5 Ultra)
 
-For **512 GB** Macs (`M3 Ultra` / `M5 Ultra`) wanting virtually native FP8+FP4 fidelity, [`BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-3.5bpw-dense6bpw-mcg`](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-3.5bpw-dense6bpw-mcg) (`239.0 GiB` on disk; `230.6 GiB` weights + `5.4 GiB` NAX + `27.1 GiB` full `8 × 1M` KV + `8.1 GiB` DSpark) hits **`+0.239%` overall ΔPPL**, **`-0.138%` Code ΔPPL**, **`+0.025%` Technical ΔPPL**, **`0.0348` FP64 KL**, and **`96.97%` Code Top-1**:
+For **512 GB** Macs (`M3 Ultra` / `M5 Ultra`) wanting virtually native FP8+FP4 fidelity, [`BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-3.5bpw-dense6bpw-mcg`](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-3.5bpw-dense6bpw-mcg) (`239.0 GiB` on disk; `230.6 GiB` weights + `5.4 GiB` NAX + `27.1 GiB` full `8 x 1M` KV + `8.1 GiB` DSpark) hits **`+0.239%` overall Delta PPL**, **`-0.138%` Code Delta PPL**, **`+0.025%` Technical Delta PPL**, **`0.0348` FP64 KL**, and **`96.97%` Code Top-1**:
 
 ```bash
 # Download 3.5 bpw mcg checkpoint
@@ -228,7 +237,7 @@ Live interactive results: **[Run `20261215-060945-quick` Dossier](https://recipe
 | 10 | `dedup-invariant` | Non-linear ratio conservation invariant | `100` | **PASS** (`100`, 53.1 tok/s, 4.86s, 258 tok) | **PASS** (`100`, 47.8 tok/s, 3.54s, 169 tok, 390c think) | both pass | [Before/After](https://recipes.c21r.com/logic/dsv41-1214-exl3-3p5bpw-mcg-m5-ultra/dedup-invariant/) |
 
 - **Additional `quick` checks (`53602de30`):** **GSM8K-50 `50/50 (100.0%)`**, **MMLU-57 `48/57 (84.2%)`**, **Vision `6/6 (100%)`**, **Agentic Hermes `PASS`** (`4/4` modules, `0` repeats, `88.8%` warm cache, `14.3s`), **ASM `4/4`** (`110.5 tok/s`), **Chain `4/4`** (`104.8 tok/s` story), **Story `PASS`** (`65.3` direct / `70.0 tok/s` thinking narrative prose), **Sampling `9/9`**, **Tools `1/1`**, **TTFT-Hello `PASS`** (`53 ms` hello / `4 ms` warm), **URLs `PASS`**, **Speculative `99.0 vs 49.4 tok/s (2.00x)`**.
-- **`bench_dsv41.py` (`results/bench_3p5_mcg.json`):** `c=1` `79.1` tech essay / `123.3` code / **`180.7`** JSON / `119.4` code-thinking · `c=4` **`241.8 tok/s`** · `c=8` **`272.7 tok/s`** · Cold prefill `12.9K` **`2,464.4 tok/s`** / `51.5K` **`2,598.9 tok/s`**.
+- **`bench_dsv41.py` (`results/bench_3p5_mcg.json`):** `c=1` `79.1` tech essay / `123.3` code / **`180.7`** JSON / `119.4` code-thinking | `c=4` **`241.8 tok/s`** | `c=8` **`272.7 tok/s`** | Cold prefill `12.9K` **`2,464.4 tok/s`** / `51.5K` **`2,598.9 tok/s`**.
 
 ## Repository Contents
 
