@@ -12,7 +12,7 @@ engram_note = "Pack upstream 1214 model-00047/00048-of-00048.safetensors via Ten
 tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
 tensorfold_branch = "dsv41-exl3-metal"
 tensorfold_pr = "https://github.com/ashhart/TensorFold/pull/7717"
-tensorfold_sha = "748fc72a6e7039f7bf870a1cea614af1a4ae0c55"
+tensorfold_sha = "dcb25b2d670de7875cb2c1987a883114d548c826"
 build_cmd = "zig build dsv41-metal-serve -Doptimize=ReleaseFast -Dcpu=native"
 
 [local]
@@ -27,7 +27,7 @@ parallel = 8
 max_tokens = 65536
 prompt_cache_gib = 12
 drafts = true
-drafter = "built-in DSpark (mtp.0..2 native FP8+FP4, 8.1 GiB, 3.19 ms/pass)"
+drafter = "built-in DSpark (mtp.0..2 native FP8+FP4, 8.1 GiB, 2.73 ms/pass)"
 vision = true
 vision_urls = true
 exl3_fast = true

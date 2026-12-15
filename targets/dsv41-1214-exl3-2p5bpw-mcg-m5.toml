@@ -1,7 +1,6 @@
 # DeepSeek-V4.1-Flash-1214 (EXL3 2.5 bpw mcg routed experts, 6.0 bpw dense, 8.0 bpw head, full Hessian)
 # with native vision, shared packed Engram tables, and hybrid native-FP8/FP4 DSpark drafts on one 256 GB
 # Apple M5 Ultra Mac Studio (TensorFold native Metal 4 NAX, shared 1M KV pool via TF_DSV41_POOL_TOKENS).
-# Recipe: https://github.com/BobClawblaw/deepseek-v41-flash-1214-exl3-m5-ultra
 name = "dsv41-1214-exl3-2p5bpw-mcg-m5"
 description = "DeepSeek-V4.1-Flash-1214 EXL3 2.5bpw mcg + 6bpw dense + 8bpw head + hybrid DSpark + vision (1M shared KV pool, Metal 4 NAX) on one 256 GB Apple M5 Ultra"
 url = "http://127.0.0.1:$port"
@@ -14,13 +13,13 @@ cwd = "$harness_dir"
 context = 1048576
 
 [vars]
-harness_dir = "CHANGE-ME: recipe-harness checkout"
+harness_dir = "CHANGE-ME: this checkout"
 engine_dir = "CHANGE-ME: TensorFold worktree holding tensorfold-dsv41"
-engine_sha = "748fc72a6e7039f7bf870a1cea614af1a4ae0c55"
+engine_sha = "dcb25b2d670de7875cb2c1987a883114d548c826"
 engine_repo = "https://github.com/BobClawblaw/TensorFold.git"
 server_log = "CHANGE-ME: server log file path"
 suite_dir = "CHANGE-ME: checkout holding quality/ and bench/ ruler"
-serve_script = "CHANGE-ME: path to serve_target.sh"
+serve_script = "CHANGE-ME: path to serve_dsv41_1214.sh"
 port = "8888"
 
 [commands]
