@@ -8,7 +8,7 @@ model = "DeepSeek-V4.1-Flash-1214-EXL3-3.5bpw-mcg"
 model_name = "DeepSeek-V4.1-Flash-1214 (EXL3 3.5bpw mcg + 6bpw dense + DSpark)"
 hardware = "1x Apple M5 Ultra (512 GB unified), macOS"
 engine = "TensorFold native, Metal 4 NAX (dsv41_metal EXL3 NAX + hybrid DSpark)"
-recipe = "https://github.com/BobClawblaw/deepseek-v41-flash-1214-exl3-m5-ultra"
+recipe = "https://github.com/cantkow/deepseek-v41-flash-1214-exl3-m5-ultra"
 cwd = "$harness_dir"
 context = 1048576
 
@@ -16,7 +16,7 @@ context = 1048576
 harness_dir = "CHANGE-ME: this checkout"
 engine_dir = "CHANGE-ME: TensorFold worktree holding tensorfold-dsv41"
 engine_sha = "53602de309c518026898dc0f6ee2913d16dca182"
-engine_repo = "https://github.com/BobClawblaw/TensorFold.git"
+engine_repo = "https://github.com/cantkow/TensorFold.git"
 server_log = "CHANGE-ME: server log file path"
 serve_script = "CHANGE-ME: path to serve_target_3p5.sh"
 port = "8888"

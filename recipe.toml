@@ -9,7 +9,7 @@ served_name = "DeepSeek-V4.1-Flash-1214-EXL3-2.5bpw-mcg"
 engram_note = "Pack upstream 1214 model-00047/00048-of-00048.safetensors via TensorFold Engram packer and set TF_DSV41_ENGRAM_DIR"
 
 [engine]
-tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
+tensorfold_repo = "https://github.com/cantkow/TensorFold.git"
 tensorfold_branch = "dsv41-exl3-metal"
 tensorfold_pr = "https://github.com/ashhart/TensorFold/pull/7717"
 tensorfold_sha = "8cf1d914ad42f8560ef261d3cef69e86ce924db8"

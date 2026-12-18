@@ -10,7 +10,7 @@
 - **`2.5 bpw mcg` (256 GB M5 Ultra, Wave 5 `e76b7e0f99`):** **[Live Telemetry Dossier (`20261215-023439-quick`)](https://recipes.c21r.com/target/dsv41-1214-exl3-2p5bpw-mcg-m5/20261215-023439-quick/)** | **[128K Prefill Gate (`20261215-021639-prefill`)](https://recipes.c21r.com/target/dsv41-1214-exl3-2p5bpw-mcg-m5/20261215-021639-prefill/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-2p5bpw-mcg-m5/)** | **[Hugging Face Model Card](https://huggingface.co/BobClawblaw/DeepSeek-V4.1-Flash-1214-EXL3-2.5bpw-dense6bpw-mcg)**
 - **`3.0 bpw mcg` (512 GB M5 Ultra Flagship):** **[Live Telemetry Dossier (`20261214-225417-quick`)](https://recipes.c21r.com/target/dsv41-1214-exl3-3bpw-mcg-m5-ultra/20261214-225417-quick/)** | **[10-Question Logic Gate](https://recipes.c21r.com/logic/dsv41-1214-exl3-3bpw-mcg-m5-ultra/)**
 
-Turnkey Apple Silicon recipes for serving full-Hessian **EXL3 `3.0 bpw mcg`** (256 GB and 512 GB Macs) and **`2.5 bpw mcg`** (256 GB Macs with extra RAM headroom) [`DeepSeek-V4.1-Flash-1214`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) with a **1M (`1,048,576`) context window**, **`4,234 tok/s` sustained 128K cold prefill** (`30.96s`), `--parallel 8` (**454-461 tok/s** aggregate), **`209 tok/s`** single-stream JSON, built-in **DSpark** speculative drafting (`2.70 ms/pass`, **4/4 bit-exact** parity on `3.0 bpw`), native multi-image vision (up to 64 images/request), and NVMe-streamed `1214` Engram tables on Apple M5 Ultra via TensorFold Metal 4 NAX ([TensorFold PR #7717](https://github.com/ashhart/TensorFold/pull/7717), commit [`8cf1d914ad`](https://github.com/BobClawblaw/TensorFold/commit/8cf1d914ad42f8560ef261d3cef69e86ce924db8)).
+Turnkey Apple Silicon recipes for serving full-Hessian **EXL3 `3.0 bpw mcg`** (256 GB and 512 GB Macs) and **`2.5 bpw mcg`** (256 GB Macs with extra RAM headroom) [`DeepSeek-V4.1-Flash-1214`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) with a **1M (`1,048,576`) context window**, **`4,234 tok/s` sustained 128K cold prefill** (`30.96s`), `--parallel 8` (**454-461 tok/s** aggregate), **`209 tok/s`** single-stream JSON, built-in **DSpark** speculative drafting (`2.70 ms/pass`, **4/4 bit-exact** parity on `3.0 bpw`), native multi-image vision (up to 64 images/request), and NVMe-streamed `1214` Engram tables on Apple M5 Ultra via TensorFold Metal 4 NAX ([TensorFold PR #7717](https://github.com/ashhart/TensorFold/pull/7717), commit [`8cf1d914ad`](https://github.com/cantkow/TensorFold/commit/8cf1d914ad42f8560ef261d3cef69e86ce924db8)).
 
 ## Quickstart
 
@@ -23,11 +23,11 @@ sudo sysctl iogpu.wired_limit_mb=235520
 2. Clone this recipe, build TensorFold `dsv41-metal-serve` from pinned commit `8cf1d914ad`, download the quantized weights + pack the `1214` Engram tables, and launch on `0.0.0.0:8888`:
 
 ```bash
-git clone https://github.com/BobClawblaw/deepseek-v41-flash-1214-exl3-m5-ultra.git
+git clone https://github.com/cantkow/deepseek-v41-flash-1214-exl3-m5-ultra.git
 cd deepseek-v41-flash-1214-exl3-m5-ultra
 
 # Build TensorFold (Metal 4 NAX branch, PR #7717)
-git clone --branch dsv41-exl3-metal --single-branch https://github.com/BobClawblaw/TensorFold.git tensorfold
+git clone --branch dsv41-exl3-metal --single-branch https://github.com/cantkow/TensorFold.git tensorfold
 cd tensorfold && git checkout 8cf1d914ad42f8560ef261d3cef69e86ce924db8
 zig build dsv41-metal-serve -Doptimize=ReleaseFast -Dcpu=native
 cd ..

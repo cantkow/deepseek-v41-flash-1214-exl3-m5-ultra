@@ -1,7 +1,7 @@
 # Logic Assessment Findings: dsv41-1214-exl3-2bpw-mcg-m5
 
 - Model: `DeepSeek-V4.1-Flash-1214-EXL3-2.0bpw-mcg`
-- Recipe: [BobClawblaw/deepseek-v41-flash-1214-exl3-m5-ultra](https://github.com/BobClawblaw/deepseek-v41-flash-1214-exl3-m5-ultra)
+- Recipe: [cantkow/deepseek-v41-flash-1214-exl3-m5-ultra](https://github.com/cantkow/deepseek-v41-flash-1214-exl3-m5-ultra)
 - Endpoint: `http://127.0.0.1:8888`
 - Recorded: `2026-12-15 18:37:39 UTC`
 - **Thinking Off** (`max_tokens=16384`): **10/10** (100.0%) | 75.8 tok/s | 5230 completion tokens | 69.0 s sum | 0 cut
